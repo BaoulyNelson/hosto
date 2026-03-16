@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block titre %}Dossiers{% endblock %}
+{% block page_title %}Dossiers Médicaux{% endblock %}
+{% block contenu %}
+<div class="card">
+  <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+    <span><i class="bi bi-folder2-open me-2"></i>Dossiers <span class="badge bg-secondary ms-1">{{ total }}</span></span>
+    <div class="d-flex gap-2">
+      <form class="d-flex" method="get">
+        <div class="input-group input-group-sm">
+          <input type="text" name="q" value="{{ recherche }}" class="form-control" placeholder="Code ou nom patient...">
+          <button class="btn btn-outline-secondary" type="submit"><i class="bi bi-search"></i></button>
+          {% if recherche %}<a href="{% url 'dossiers:liste_dossiers' %}" class="btn btn-outline-danger"><i class="bi bi-x"></i></a>{% endif %}
+        </div>
+      </form>
+      <a href="{% url 'dossiers:creer_dossier' %}" class="btn btn-sm btn-hopital"><i class="bi bi-folder-plus me-1"></i>Nouveau</a>
+    </div>
+  </div>
+  <div class="card-body p-0">
+    <table class="table table-hover align-middle mb-0">
+      <thead><tr><th>#</th><th>Code</th><th>Patient</th><th>Date</th><th>Consultations</th><th>Actions</th></tr></thead>
+      <tbody>
+        {% for dossier in page_obj %}
+        <tr>
+          <td class="text-muted small">{{ dossier.id }}</td>
+          <td><span class="badge bg-warning text-dark fw-600">{{ dossier.code }}</span></td>
+          <td><a href="{% url 'patients:detail_patient' dossier.patient.pk %}" class="text-decoration-none">{{ dossier.patient.nom_complet }}</a></td>
+          <td class="small text-muted">{{ dossier.date_enregistrement|date:"d/m/Y" }}</td>
+          <td><span class="badge bg-light text-dark">{{ dossier.nombre_consultations }}</span></td>
+          <td>
+            <div class="btn-group btn-group-sm">
+              <a href="{% url 'dossiers:detail_dossier' dossier.pk %}" class="btn btn-outline-primary"><i class="bi bi-eye"></i></a>
+              <a href="{% url 'consultations:creer_consultation' %}?dossier_id={{ dossier.pk }}&patient_id={{ dossier.patient.pk }}" class="btn btn-outline-success" title="Nouvelle consultation"><i class="bi bi-clipboard2-plus"></i></a>
+              <a href="{% url 'dossiers:supprimer_dossier' dossier.pk %}" class="btn btn-outline-danger"><i class="bi bi-trash"></i></a>
+            </div>
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6" class="text-center text-muted py-5"><i class="bi bi-folder2-open fs-3 d-block mb-2"></i>Aucun dossier.<br><a href="{% url 'dossiers:creer_dossier' %}">Créer le premier dossier</a></td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div class="card-footer bg-white">{% include 'partials/pagination.html' %}</div>
+</div>
+{% endblock %}

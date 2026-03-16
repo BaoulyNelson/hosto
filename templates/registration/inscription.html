@@ -1,0 +1,126 @@
+{% extends 'core/base_public.html' %}
+{% load static %}
+
+{% block titre %}Inscription – Baouly's Hospital{% endblock %}
+{% block styles_page %}
+<link href="{% static 'css/auth.css' %}" rel="stylesheet">
+{% endblock %}
+
+{% block contenu_core %}
+<div class="auth-wrapper">
+<div class="auth-card auth-card-lg">
+
+  <div class="auth-logo"><i class="bi bi-person-plus"></i></div>
+  <div class="text-center mb-4">
+    <h4 class="auth-titre">Créer un compte</h4>
+    <p class="auth-sous">Baouly's Hospital – Système de Gestion Hospitalière</p>
+  </div>
+
+  {% if messages %}
+    {% for message in messages %}
+    <div class="alert alert-{{ message.tags }} alert-dismissible fade show mb-3 rounded-3 py-2 small" role="alert">
+      {{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    {% endfor %}
+  {% endif %}
+
+  <form method="post" action="{% url 'registration:inscription' %}" novalidate>
+    {% csrf_token %}
+
+    <!-- Nom d'utilisateur -->
+    <div class="mb-3">
+      <label class="form-label">Nom d'utilisateur <span class="text-danger">*</span></label>
+      <div class="input-group">
+        <span class="input-group-text"><i class="bi bi-person text-muted"></i></span>
+        <input type="text" name="username"
+               class="form-control {% if form.username.errors %}is-invalid{% endif %}"
+               placeholder="Votre identifiant"
+               value="{{ form.username.value|default:'' }}" required autofocus>
+        {% if form.username.errors %}
+          <div class="invalid-feedback">{{ form.username.errors.0 }}</div>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Prénom + Nom -->
+    <div class="row g-3 mb-3">
+      <div class="col-6">
+        <label class="form-label">Prénom <span class="text-danger">*</span></label>
+        <input type="text" name="first_name"
+               class="form-control {% if form.first_name.errors %}is-invalid{% endif %}"
+               placeholder="Prénom"
+               value="{{ form.first_name.value|default:'' }}" required>
+        {% if form.first_name.errors %}
+          <div class="invalid-feedback">{{ form.first_name.errors.0 }}</div>
+        {% endif %}
+      </div>
+      <div class="col-6">
+        <label class="form-label">Nom <span class="text-danger">*</span></label>
+        <input type="text" name="last_name"
+               class="form-control {% if form.last_name.errors %}is-invalid{% endif %}"
+               placeholder="Nom"
+               value="{{ form.last_name.value|default:'' }}" required>
+        {% if form.last_name.errors %}
+          <div class="invalid-feedback">{{ form.last_name.errors.0 }}</div>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Email -->
+    <div class="mb-3">
+      <label class="form-label">Adresse email <span class="text-danger">*</span></label>
+      <div class="input-group">
+        <span class="input-group-text"><i class="bi bi-envelope text-muted"></i></span>
+        <input type="email" name="email"
+               class="form-control {% if form.email.errors %}is-invalid{% endif %}"
+               placeholder="exemple@hopital.com"
+               value="{{ form.email.value|default:'' }}" required>
+        {% if form.email.errors %}
+          <div class="invalid-feedback">{{ form.email.errors.0 }}</div>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Mot de passe -->
+    <div class="mb-3">
+      <label class="form-label">Mot de passe <span class="text-danger">*</span></label>
+      <div class="input-group">
+        <span class="input-group-text"><i class="bi bi-lock text-muted"></i></span>
+        <input type="password" name="password1"
+               class="form-control {% if form.password1.errors %}is-invalid{% endif %}"
+               placeholder="••••••••" required>
+        {% if form.password1.errors %}
+          <div class="invalid-feedback">{{ form.password1.errors.0 }}</div>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Confirmation -->
+    <div class="mb-4">
+      <label class="form-label">Confirmation du mot de passe <span class="text-danger">*</span></label>
+      <div class="input-group">
+        <span class="input-group-text"><i class="bi bi-lock-fill text-muted"></i></span>
+        <input type="password" name="password2"
+               class="form-control {% if form.password2.errors %}is-invalid{% endif %}"
+               placeholder="••••••••" required>
+        {% if form.password2.errors %}
+          <div class="invalid-feedback">{{ form.password2.errors.0 }}</div>
+        {% endif %}
+      </div>
+    </div>
+
+    <button type="submit" class="btn btn-auth btn-auth-blue">
+      <i class="bi bi-check-circle me-2"></i>Créer le compte
+    </button>
+  </form>
+
+  <p class="text-center text-muted mt-4 mb-1" style="font-size:.82rem;">
+    Déjà un compte ?
+    <a href="{% url 'registration:connexion' %}" class="text-primary fw-600">Se connecter</a>
+  </p>
+  <p class="text-center auth-footer mt-2 mb-0">© 2024 Baouly's Hospital – Tous droits réservés</p>
+</div>
+</div>
+
+{% endblock %}

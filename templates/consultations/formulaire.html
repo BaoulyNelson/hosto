@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% block titre %}{{ titre }}{% endblock %}
+{% block page_title %}{{ titre }}{% endblock %}
+{% block contenu %}
+<div class="card">
+  <div class="card-header"><i class="bi bi-clipboard2-plus me-2 text-success"></i>{{ titre }}</div>
+  <div class="card-body">
+    <form method="post" novalidate id="formConsultation">
+      {% csrf_token %}
+      {% if form.non_field_errors %}
+      <div class="alert alert-danger small py-2">{{ form.non_field_errors }}</div>
+      {% endif %}
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label for="{{ form.patient.id_for_label }}" class="form-label small fw-500">Patient <span class="text-danger">*</span></label>
+          {{ form.patient }}
+          {% if form.patient.errors %}<div class="invalid-feedback d-block">{{ form.patient.errors|join:", " }}</div>{% endif %}
+        </div>
+        <div class="col-md-6">
+          <label for="{{ form.dossier.id_for_label }}" class="form-label small fw-500">Dossier médical <span class="text-danger">*</span></label>
+          {{ form.dossier }}
+          {% if form.dossier.errors %}<div class="invalid-feedback d-block">{{ form.dossier.errors|join:", " }}</div>{% endif %}
+        </div>
+        <div class="col-md-6">
+          <label for="{{ form.medecin.id_for_label }}" class="form-label small fw-500">Médecin traitant <span class="text-danger">*</span></label>
+          {{ form.medecin }}
+          {% if form.medecin.errors %}<div class="invalid-feedback d-block">{{ form.medecin.errors|join:", " }}</div>{% endif %}
+        </div>
+        <div class="col-md-6">
+          <label for="{{ form.date_consultation.id_for_label }}" class="form-label small fw-500">Date <span class="text-danger">*</span></label>
+          {{ form.date_consultation }}
+        </div>
+        <div class="col-md-6">
+          <label for="{{ form.poids.id_for_label }}" class="form-label small fw-500">Poids (kg) <span class="text-danger">*</span></label>
+          {{ form.poids }}
+          {% if form.poids.errors %}<div class="invalid-feedback d-block">{{ form.poids.errors|join:", " }}</div>{% endif %}
+        </div>
+        <div class="col-md-6">
+          <label for="{{ form.hauteur.id_for_label }}" class="form-label small fw-500">Taille (cm) <span class="text-danger">*</span></label>
+          {{ form.hauteur }}
+          {% if form.hauteur.errors %}<div class="invalid-feedback d-block">{{ form.hauteur.errors|join:", " }}</div>{% endif %}
+        </div>
+        <div class="col-12">
+          <label for="{{ form.diagnostic.id_for_label }}" class="form-label small fw-500">Diagnostic <span class="text-danger">*</span></label>
+          {{ form.diagnostic }}
+          {% if form.diagnostic.errors %}<div class="invalid-feedback d-block">{{ form.diagnostic.errors|join:", " }}</div>{% endif %}
+        </div>
+      </div>
+      <div class="d-flex gap-2 mt-4">
+        <button type="submit" class="btn btn-hopital"><i class="bi bi-check-circle me-1"></i>{{ action }}</button>
+        <a href="{% url 'consultations:liste_consultations' %}" class="btn btn-outline-secondary"><i class="bi bi-x me-1"></i>Annuler</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+{% block scripts_extra %}
+<script>
+document.getElementById('id_patient').addEventListener('change', function() {
+  const patientId = this.value;
+  const dossierSelect = document.getElementById('id_dossier');
+  dossierSelect.innerHTML = '<option value="">-- Chargement... --</option>';
+  if (!patientId) { dossierSelect.innerHTML = '<option value="">-- Sélectionner un dossier --</option>'; return; }
+  fetch(`/consultations/ajax/dossiers-patient/?patient_id=${patientId}`)
+    .then(r => r.json())
+    .then(data => {
+      dossierSelect.innerHTML = '<option value="">-- Sélectionner un dossier --</option>';
+      if (data.dossiers.length === 0) {
+        dossierSelect.innerHTML += '<option disabled>Aucun dossier pour ce patient</option>';
+      } else {
+        data.dossiers.forEach(d => {
+          dossierSelect.innerHTML += `<option value="${d.id}">${d.code}</option>`;
+        });
+      }
+    });
+});
+</script>
+{% endblock %}

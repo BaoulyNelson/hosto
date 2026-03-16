@@ -1,0 +1,35 @@
+{% extends 'core/base_public.html' %}
+{% load static %}
+{% block titre %}Déconnexion – Baouly's Hospital{% endblock %}
+{% block styles_page %}
+<link href="{% static 'css/auth.css' %}" rel="stylesheet">
+{% endblock %}
+{% block contenu_core %}
+<div class="auth-wrapper">
+<div class="auth-card" style="text-align:center;">
+
+  <div class="auth-logo auth-logo-warning">
+    <i class="bi bi-box-arrow-left"></i>
+  </div>
+
+  <h4 class="auth-titre">Déconnexion</h4>
+  <p class="auth-sous mb-4">
+    Bonjour, <strong style="color:#1976d2;">{{ request.user.get_full_name|default:request.user.username }}</strong>.<br>
+    Voulez-vous vraiment quitter votre session ?
+  </p>
+
+<div class="d-flex gap-3 justify-content-center">
+  <a href="{{ request.META.HTTP_REFERER|default:'/' }}" class="btn-auth btn-auth-secondary">
+    <i class="bi bi-arrow-left"></i> Annuler
+  </a>
+  <form method="post" action="{% url 'registration:deconnexion' %}">
+    {% csrf_token %}
+    <button type="submit" class="btn-auth btn-auth-danger">
+      <i class="bi bi-box-arrow-left"></i> Se déconnecter
+    </button>
+  </form>
+</div>
+  <p class="auth-footer mt-4 mb-0">© 2024 Baouly's Hospital – Tous droits réservés</p>
+</div>
+</div>
+{% endblock %}

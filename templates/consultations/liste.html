@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block titre %}Consultations{% endblock %}
+{% block page_title %}Consultations Médicales{% endblock %}
+{% block contenu %}
+<div class="card">
+  <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+    <span><i class="bi bi-clipboard2-pulse me-2"></i>Consultations <span class="badge bg-success ms-1">{{ total }}</span></span>
+    <div class="d-flex gap-2">
+      <form class="d-flex" method="get">
+        <div class="input-group input-group-sm">
+          <input type="text" name="q" value="{{ recherche }}" class="form-control" placeholder="Patient, médecin ou diagnostic...">
+          <button class="btn btn-outline-secondary" type="submit"><i class="bi bi-search"></i></button>
+          {% if recherche %}<a href="{% url 'consultations:liste_consultations' %}" class="btn btn-outline-danger"><i class="bi bi-x"></i></a>{% endif %}
+        </div>
+      </form>
+      <a href="{% url 'consultations:creer_consultation' %}" class="btn btn-sm btn-hopital"><i class="bi bi-plus me-1"></i>Nouvelle</a>
+    </div>
+  </div>
+  <div class="card-body p-0">
+    <table class="table table-hover align-middle mb-0">
+      <thead><tr><th>Date</th><th>Patient</th><th>Médecin</th><th>Dossier</th><th>Poids</th><th>Taille</th><th>Diagnostic</th><th>Actions</th></tr></thead>
+      <tbody>
+        {% for c in page_obj %}
+        <tr>
+          <td class="small text-muted">{{ c.date_consultation|date:"d/m/Y" }}</td>
+          <td><a href="{% url 'patients:detail_patient' c.patient.pk %}" class="text-decoration-none small">{{ c.patient.nom_complet }}</a></td>
+          <td class="small text-muted">Dr. {{ c.medecin.nom }}</td>
+          <td><span class="badge bg-warning text-dark small">{{ c.dossier.code }}</span></td>
+          <td class="small">{{ c.poids }} kg</td>
+          <td class="small">{{ c.hauteur }} cm</td>
+          <td class="small" style="max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ c.diagnostic }}</td>
+          <td>
+            <div class="btn-group btn-group-sm">
+              <a href="{% url 'consultations:detail_consultation' c.pk %}" class="btn btn-outline-primary"><i class="bi bi-eye"></i></a>
+              <a href="{% url 'consultations:modifier_consultation' c.pk %}" class="btn btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+              <a href="{% url 'prescriptions:creer_prescription' %}?consultation_id={{ c.pk }}" class="btn btn-outline-warning" title="Prescription"><i class="bi bi-capsule"></i></a>
+            </div>
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="8" class="text-center text-muted py-5"><i class="bi bi-clipboard2-pulse fs-3 d-block mb-2"></i>Aucune consultation.<br><a href="{% url 'consultations:creer_consultation' %}">Enregistrer la première</a></td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div class="card-footer bg-white">{% include 'partials/pagination.html' %}</div>
+</div>
+{% endblock %}

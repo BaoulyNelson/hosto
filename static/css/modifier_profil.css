@@ -1,0 +1,488 @@
+/* ── Tokens (réutilisés depuis profil) ────────────── */
+:root {
+    --p-ink: #08162B;
+    --p-sky: #1A56A4;
+    --p-sky2: #2469C8;
+    --p-teal: #0A7E6A;
+    --p-teal-lt: #E4F3EF;
+    --p-coral: #D94F2B;
+    --p-coral-lt: #FEF0EC;
+    --p-gold: #C8922A;
+    --p-gold-lt: #FDF6E8;
+    --p-off: #F5F7FA;
+    --p-white: #FFFFFF;
+    --p-mu: #56738F;
+    --p-hi: #94A8BB;
+    --p-brd: rgba(8, 22, 43, .09);
+    --p-brdm: rgba(8, 22, 43, .16);
+    --r8: 8px;
+    --r12: 12px;
+    --r20: 20px;
+    --r28: 28px;
+    --sh: 0 4px 24px rgba(8, 22, 43, .08), 0 0 0 .5px rgba(8, 22, 43, .08);
+    --sh-focus: 0 0 0 3px rgba(26, 86, 164, .18);
+    --fd: 'Fraunces', Georgia, serif;
+    --fb: 'DM Sans', sans-serif;
+}
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* ── Page wrapper ─────────────────────────────────── */
+.mp-wrap {
+    font-family: var(--fb);
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 2rem 1rem 3rem;
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 24px;
+    align-items: start;
+    animation: mpFade .4s ease both;
+}
+@keyframes mpFade {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ── Sidebar ──────────────────────────────────────── */
+.mp-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Progress card */
+.mp-progress-card {
+    background: var(--p-ink);
+    border-radius: var(--r28);
+    overflow: hidden;
+    position: relative;
+}
+.mp-progress-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse 80% 50% at 50% 0%, rgba(26, 86, 164, .40) 0%, transparent 65%),
+        radial-gradient(ellipse 50% 40% at 90% 90%, rgba(217, 79, 43, .18) 0%, transparent 60%);
+}
+.mp-progress-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='rgba(255,255,255,0.03)' stroke-width='1'%3E%3Cpath d='M28 22v16M22 28h16'/%3E%3C/g%3E%3C/svg%3E");
+}
+.mp-prog-inner {
+    position: relative;
+    z-index: 1;
+    padding: 30px 24px;
+}
+.mp-prog-eyebrow {
+    font-size: .65rem;
+    font-weight: 600;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, .40);
+    margin-bottom: 14px;
+}
+.mp-prog-title {
+    font-family: var(--fd);
+    font-size: 1.05rem;
+    font-weight: 400;
+    color: #fff;
+    line-height: 1.25;
+    margin-bottom: 6px;
+}
+.mp-prog-title em {
+    font-style: italic;
+    color: #80DECC;
+}
+.mp-prog-sub {
+    font-size: .75rem;
+    color: rgba(255, 255, 255, .45);
+    line-height: 1.55;
+    margin-bottom: 22px;
+}
+
+/* Completion bar */
+.mp-prog-bar-wrap {
+    background: rgba(255, 255, 255, .10);
+    border-radius: 99px;
+    height: 5px;
+    margin-bottom: 8px;
+    overflow: hidden;
+}
+.mp-prog-bar {
+    height: 100%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, #5DCAA5, #62B8EE);
+    transition: width .6s ease;
+}
+.mp-prog-pct {
+    display: flex;
+    justify-content: space-between;
+    font-size: .68rem;
+    color: rgba(255, 255, 255, .38);
+}
+
+/* Tips list */
+.mp-tips {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.mp-tip {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: .76rem;
+    color: rgba(255, 255, 255, .55);
+    line-height: 1.55;
+}
+.mp-tip-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(128, 222, 204, .55);
+    flex-shrink: 0;
+    margin-top: 5px;
+}
+
+/* Nav card */
+.mp-nav-card {
+    background: var(--p-white);
+    border-radius: var(--r20);
+    border: .5px solid var(--p-brd);
+    box-shadow: var(--sh);
+    overflow: hidden;
+}
+.mp-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 13px 18px;
+    font-size: .865rem;
+    font-weight: 500;
+    color: var(--p-mu);
+    text-decoration: none;
+    border-bottom: .5px solid var(--p-brd);
+    transition: background .14s, color .14s;
+}
+.mp-nav-item:last-child {
+    border-bottom: none;
+}
+.mp-nav-item:hover {
+    background: var(--p-off);
+    color: var(--p-ink);
+    text-decoration: none;
+}
+.mp-nav-item.active {
+    color: var(--p-sky);
+    background: rgba(26, 86, 164, .05);
+    border-left: 3px solid var(--p-sky);
+}
+.mp-nav-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: .82rem;
+    flex-shrink: 0;
+}
+.mp-nav-item.active .mp-nav-icon {
+    background: rgba(26, 86, 164, .10);
+    color: var(--p-sky);
+}
+.mp-nav-item:not(.active) .mp-nav-icon {
+    background: var(--p-off);
+    color: var(--p-hi);
+}
+.mp-nav-item.danger {
+    color: var(--p-coral);
+}
+.mp-nav-item.danger:hover {
+    background: var(--p-coral-lt);
+}
+.mp-nav-item.danger .mp-nav-icon {
+    background: var(--p-coral-lt);
+    color: var(--p-coral);
+}
+
+/* ── Main form area ───────────────────────────────── */
+.mp-main {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* ── Section card ─────────────────────────────────── */
+.mp-card {
+    background: var(--p-white);
+    border-radius: var(--r20);
+    border: .5px solid var(--p-brd);
+    box-shadow: var(--sh);
+    overflow: hidden;
+}
+.mp-card-head {
+    padding: 20px 28px;
+    border-bottom: .5px solid var(--p-brd);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.mp-card-head-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: .9rem;
+}
+.mp-card-head-title {
+    font-family: var(--fd);
+    font-size: .98rem;
+    font-weight: 500;
+    color: var(--p-ink);
+}
+.mp-card-head-sub {
+    font-size: .75rem;
+    color: var(--p-hi);
+    margin-top: 1px;
+}
+.mp-card-body {
+    padding: 28px;
+}
+
+/* ── Field groups — two-column grid ──────────────── */
+.mp-field-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+.mp-field-grid.single {
+    grid-template-columns: 1fr;
+}
+.mp-field-full {
+    grid-column: 1 / -1;
+}
+
+/* ── Form fields ──────────────────────────────────── */
+.mp-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.mp-label {
+    font-size: .70rem;
+    font-weight: 600;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: var(--p-hi);
+}
+.mp-label.required::after {
+    content: ' *';
+    color: var(--p-coral);
+}
+
+/* Override Django-rendered inputs */
+.mp-card-body input[type="text"],
+.mp-card-body input[type="email"],
+.mp-card-body input[type="password"],
+.mp-card-body input[type="tel"],
+.mp-card-body select,
+.mp-card-body textarea {
+    width: 100%;
+    height: 44px;
+    padding: 0 14px;
+    font-family: var(--fb);
+    font-size: .875rem;
+    color: var(--p-ink);
+    background: var(--p-off);
+    border: 1px solid var(--p-brd);
+    border-radius: var(--r12);
+    outline: none;
+    transition: border-color .15s, box-shadow .15s, background .15s;
+    appearance: none;
+}
+.mp-card-body textarea {
+    height: auto;
+    min-height: 100px;
+    padding: 12px 14px;
+    resize: vertical;
+    line-height: 1.6;
+}
+.mp-card-body input:hover,
+.mp-card-body select:hover,
+.mp-card-body textarea:hover {
+    border-color: var(--p-brdm);
+    background: var(--p-white);
+}
+.mp-card-body input:focus,
+.mp-card-body select:focus,
+.mp-card-body textarea:focus {
+    border-color: var(--p-sky2);
+    background: var(--p-white);
+    box-shadow: var(--sh-focus);
+}
+.mp-card-body .errorlist,
+.mp-card-body .text-danger {
+    font-size: .75rem;
+    color: var(--p-coral);
+    margin-top: 4px;
+    list-style: none;
+}
+.mp-card-body .form-control {
+    /* catch bootstrap classes Django may add */
+    border-radius: var(--r12) !important;
+    height: 44px;
+    font-family: var(--fb) !important;
+    font-size: .875rem !important;
+}
+
+/* ── Field wrapper with icon ──────────────────────── */
+.mp-field-wrap {
+    position: relative;
+}
+.mp-field-icon {
+    position: absolute;
+    left: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--p-hi);
+    pointer-events: none;
+    display: flex;
+    font-size: .85rem;
+}
+.mp-field-wrap input {
+    padding-left: 38px !important;
+}
+
+/* ── Action bar ───────────────────────────────────── */
+.mp-action-bar {
+    background: var(--p-white);
+    border-radius: var(--r20);
+    border: .5px solid var(--p-brd);
+    box-shadow: var(--sh);
+    padding: 20px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+.mp-action-hint {
+    font-size: .78rem;
+    color: var(--p-hi);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+.mp-action-hint i {
+    color: var(--p-gold);
+}
+.mp-action-btns {
+    display: flex;
+    gap: 10px;
+}
+
+.mp-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 44px;
+    padding: 0 1.3rem;
+    font-family: var(--fb);
+    font-size: .855rem;
+    font-weight: 500;
+    border-radius: 99px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background .14s, transform .14s, box-shadow .14s;
+}
+.mp-btn:active {
+    transform: scale(.97);
+}
+.mp-btn-cancel {
+    background: var(--p-off);
+    color: var(--p-mu);
+    border: .5px solid var(--p-brd);
+}
+.mp-btn-cancel:hover {
+    background: #EBEEf3;
+    color: var(--p-ink);
+    text-decoration: none;
+}
+.mp-btn-save {
+    background: var(--p-sky);
+    color: #fff;
+    box-shadow: 0 3px 14px rgba(26, 86, 164, .28);
+}
+.mp-btn-save:hover {
+    background: var(--p-sky2);
+    color: #fff;
+    text-decoration: none;
+    box-shadow: 0 6px 22px rgba(26, 86, 164, .32);
+    transform: translateY(-1px);
+}
+
+/* ── Success message ──────────────────────────────── */
+.mp-success {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 22px;
+    border-radius: var(--r12);
+    background: var(--p-teal-lt);
+    border: .5px solid rgba(10, 126, 106, .22);
+    color: var(--p-teal);
+    font-size: .875rem;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+.mp-success i {
+    font-size: 1.1rem;
+}
+
+/* ── Responsive ───────────────────────────────────── */
+@media (max-width: 860px) {
+    .mp-wrap {
+        grid-template-columns: 1fr;
+    }
+    .mp-field-grid {
+        grid-template-columns: 1fr;
+    }
+}
+@media (max-width: 560px) {
+    .mp-wrap {
+        padding: 1rem .75rem 2rem;
+        gap: 16px;
+    }
+    .mp-card-body {
+        padding: 18px;
+    }
+    .mp-action-bar {
+        padding: 16px 18px;
+    }
+    .mp-action-btns {
+        width: 100%;
+    }
+    .mp-btn {
+        flex: 1;
+        justify-content: center;
+    }
+}

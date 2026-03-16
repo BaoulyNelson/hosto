@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block titre %}{{ titre }}{% endblock %}
+{% block page_title %}{{ titre }}{% endblock %}
+{% block contenu %}
+<div class="card">
+  <div class="card-header"><i class="bi bi-folder-plus me-2 text-warning"></i>{{ titre }}</div>
+  <div class="card-body">
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {% for field in form %}
+      <div class="mb-3">
+        <label for="{{ field.id_for_label }}" class="form-label small fw-500">
+          {{ field.label }}{% if field.field.required %} <span class="text-danger">*</span>{% endif %}
+        </label>
+        {{ field }}
+        {% if field.errors %}<div class="invalid-feedback d-block">{{ field.errors|join:", " }}</div>{% endif %}
+      </div>
+      {% endfor %}
+      <div class="alert alert-info small py-2"><i class="bi bi-info-circle me-1"></i>Le code du dossier sera généré automatiquement.</div>
+      <div class="d-flex gap-2 mt-3">
+        <button type="submit" class="btn btn-hopital"><i class="bi bi-check-circle me-1"></i>{{ action }}</button>
+        <a href="{% url 'dossiers:liste_dossiers' %}" class="btn btn-outline-secondary"><i class="bi bi-x me-1"></i>Annuler</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

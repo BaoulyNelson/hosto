@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block titre %}{{ titre }}{% endblock %}
+{% block page_title %}{{ titre }}{% endblock %}
+
+{% block contenu %}
+<div class="card">
+  <div class="card-header">
+    <i class="bi bi-person-plus me-2 text-primary"></i>{{ titre }}
+  </div>
+  <div class="card-body">
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {% for field in form %}
+      <div class="mb-3">
+        <label for="{{ field.id_for_label }}" class="form-label fw-500 small">
+          {{ field.label }}{% if field.field.required %} <span class="text-danger">*</span>{% endif %}
+        </label>
+        {{ field }}
+        {% if field.errors %}
+          <div class="invalid-feedback d-block">{{ field.errors|join:", " }}</div>
+        {% endif %}
+        {% if field.help_text %}
+          <div class="form-text text-muted small">{{ field.help_text }}</div>
+        {% endif %}
+      </div>
+      {% endfor %}
+
+      <div class="d-flex gap-2 mt-4">
+        <button type="submit" class="btn btn-hopital">
+          <i class="bi bi-check-circle me-1"></i>{{ action }}
+        </button>
+        <a href="{% url 'patients:liste_patients' %}" class="btn btn-outline-secondary">
+          <i class="bi bi-x me-1"></i>Annuler
+        </a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

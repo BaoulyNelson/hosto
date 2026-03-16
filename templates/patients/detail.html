@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+{% block titre %}{{ patient.nom_complet }}{% endblock %}
+{% block page_title %}Fiche Patient{% endblock %}
+
+{% block contenu %}
+<div class="row g-3">
+  <!-- Infos patient -->
+  <div class="col-lg-4">
+    <div class="card">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <span><i class="bi bi-person-circle me-2"></i>Informations</span>
+        <a href="{% url 'patients:modifier_patient' patient.pk %}" class="btn btn-sm btn-outline-secondary">
+          <i class="bi bi-pencil"></i>
+        </a>
+      </div>
+      <div class="card-body">
+        <div class="text-center mb-3">
+          <div style="width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#1565c0,#00acc1);display:flex;align-items:center;justify-content:center;margin:0 auto;color:#fff;font-size:1.8rem;">
+            {% if patient.sexe == 'M' %}♂{% else %}♀{% endif %}
+          </div>
+          <h5 class="mt-2 mb-0 fw-700">{{ patient.nom_complet }}</h5>
+          <span class="badge {% if patient.sexe == 'M' %}bg-primary{% else %}bg-danger{% endif %} bg-opacity-10 {% if patient.sexe == 'M' %}text-primary{% else %}text-danger{% endif %} mt-1">
+            {{ patient.get_sexe_display }}
+          </span>
+        </div>
+        <ul class="list-unstyled small">
+          <li class="mb-2"><i class="bi bi-telephone me-2 text-muted"></i>{{ patient.telephone }}</li>
+          <li class="mb-2"><i class="bi bi-geo-alt me-2 text-muted"></i>{{ patient.adresse }}</li>
+          <li class="text-muted"><i class="bi bi-calendar me-2"></i>Enregistré le {{ patient.date_creation|date:"d/m/Y" }}</li>
+        </ul>
+        <div class="d-grid gap-2 mt-3">
+          <a href="{% url 'dossiers:creer_dossier' %}?patient_id={{ patient.pk }}" class="btn btn-sm btn-outline-info">
+            <i class="bi bi-folder-plus me-1"></i>Créer un dossier
+          </a>
+          <a href="{% url 'consultations:creer_consultation' %}?patient_id={{ patient.pk }}" class="btn btn-sm btn-outline-success">
+            <i class="bi bi-clipboard2-plus me-1"></i>Nouvelle consultation
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dossiers -->
+    <div class="card mt-3">
+      <div class="card-header"><i class="bi bi-folder2-open me-2"></i>Dossiers ({{ dossiers.count }})</div>
+      <div class="card-body p-0">
+        {% for dossier in dossiers %}
+        <a href="{% url 'dossiers:detail_dossier' dossier.pk %}" class="d-flex align-items-center p-3 text-decoration-none border-bottom">
+          <i class="bi bi-folder-fill text-warning me-2"></i>
+          <div>
+            <div class="fw-600 small">{{ dossier.code }}</div>
+            <div class="text-muted" style="font-size:.75rem;">{{ dossier.date_enregistrement|date:"d/m/Y" }}</div>
+          </div>
+        </a>
+        {% empty %}
+        <p class="text-muted text-center py-3 small">Aucun dossier.</p>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Consultations -->
+  <div class="col-lg-8">
+    <div class="card">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <span><i class="bi bi-clipboard2-pulse me-2"></i>Consultations ({{ consultations.count }})</span>
+        <a href="{% url 'consultations:creer_consultation' %}?patient_id={{ patient.pk }}" class="btn btn-sm btn-hopital">
+          <i class="bi bi-plus"></i> Nouvelle
+        </a>
+      </div>
+      <div class="card-body p-0">
+        <table class="table table-hover align-middle mb-0">
+          <thead>
+            <tr><th>Date</th><th>Médecin</th><th>Dossier</th><th>Diagnostic</th><th>Actions</th></tr>
+          </thead>
+          <tbody>
+            {% for c in consultations %}
+            <tr>
+              <td class="small text-muted">{{ c.date_consultation|date:"d/m/Y" }}</td>
+              <td class="small">Dr. {{ c.medecin.nom }} {{ c.medecin.prenom }}</td>
+              <td><span class="badge bg-light text-dark">{{ c.dossier.code }}</span></td>
+              <td class="small" style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ c.diagnostic }}</td>
+              <td>
+                <a href="{% url 'consultations:detail_consultation' c.pk %}" class="btn btn-sm btn-outline-primary py-0 px-2">
+                  <i class="bi bi-eye"></i>
+                </a>
+              </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="5" class="text-center text-muted py-4">Aucune consultation.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

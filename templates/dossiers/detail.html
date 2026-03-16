@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block titre %}{{ dossier.code }}{% endblock %}
+{% block page_title %}Dossier Médical{% endblock %}
+{% block contenu %}
+<div class="row g-3">
+  <div class="col-lg-4">
+    <div class="card">
+      <div class="card-header d-flex justify-content-between">
+        <span><i class="bi bi-folder-fill me-2 text-warning"></i>Informations</span>
+        <a href="{% url 'dossiers:modifier_dossier' dossier.pk %}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+      </div>
+      <div class="card-body">
+        <dl class="small mb-0">
+          <dt class="text-muted">Code Dossier</dt>
+          <dd><span class="badge bg-warning text-dark fs-6">{{ dossier.code }}</span></dd>
+          <dt class="text-muted mt-2">Patient</dt>
+          <dd><a href="{% url 'patients:detail_patient' dossier.patient.pk %}" class="text-decoration-none fw-600">{{ dossier.patient.nom_complet }}</a></dd>
+          <dt class="text-muted mt-2">Date d'ouverture</dt>
+          <dd>{{ dossier.date_enregistrement|date:"d/m/Y" }}</dd>
+          <dt class="text-muted mt-2">Nombre de consultations</dt>
+          <dd><span class="badge bg-primary">{{ dossier.nombre_consultations }}</span></dd>
+          {% if dossier.notes %}
+          <dt class="text-muted mt-2">Notes</dt>
+          <dd>{{ dossier.notes }}</dd>
+          {% endif %}
+        </dl>
+        <div class="d-grid mt-3">
+          <a href="{% url 'consultations:creer_consultation' %}?dossier_id={{ dossier.pk }}&patient_id={{ dossier.patient.pk }}" class="btn btn-sm btn-outline-success">
+            <i class="bi bi-clipboard2-plus me-1"></i>Nouvelle consultation
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-8">
+    <div class="card">
+      <div class="card-header"><i class="bi bi-clipboard2-pulse me-2"></i>Consultations du dossier</div>
+      <div class="card-body p-0">
+        <table class="table table-hover align-middle mb-0">
+          <thead><tr><th>Date</th><th>Médecin</th><th>Poids</th><th>Taille</th><th>Diagnostic</th><th>Actions</th></tr></thead>
+          <tbody>
+            {% for c in page_obj %}
+            <tr>
+              <td class="small text-muted">{{ c.date_consultation|date:"d/m/Y" }}</td>
+              <td class="small">Dr. {{ c.medecin.nom }}</td>
+              <td class="small">{{ c.poids }} kg</td>
+              <td class="small">{{ c.hauteur }} cm</td>
+              <td class="small" style="max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ c.diagnostic }}</td>
+              <td><a href="{% url 'consultations:detail_consultation' c.pk %}" class="btn btn-sm btn-outline-primary py-0 px-2"><i class="bi bi-eye"></i></a></td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="6" class="text-center text-muted py-4">Aucune consultation dans ce dossier.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <div class="card-footer bg-white">{% include 'partials/pagination.html' %}</div>
+    </div>
+  </div>
+</div>
+{% endblock %}

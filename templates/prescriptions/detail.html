@@ -1,0 +1,402 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titre %}Prescription — {{ prescription.consultation.patient.nom_complet }}{% endblock %}
+{% block page_title %}Détail Prescription{% endblock %}
+
+{% block styles_extra %}
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ── Tokens ───────────────────────────────────────── */
+:root {
+  --rx-ink:      #08162B;
+  --rx-sky:      #1A56A4;
+  --rx-sky2:     #2469C8;
+  --rx-teal:     #0A7E6A;
+  --rx-teal-lt:  #E4F3EF;
+  --rx-coral:    #D94F2B;
+  --rx-coral-lt: #FEF0EC;
+  --rx-gold:     #C8922A;
+  --rx-gold-lt:  #FDF6E8;
+  --rx-off:      #F5F7FA;
+  --rx-white:    #FFFFFF;
+  --rx-mu:       #56738F;
+  --rx-hi:       #94A8BB;
+  --rx-brd:      rgba(8,22,43,.09);
+  --rx-brdm:     rgba(8,22,43,.16);
+  --r10: 10px; --r16: 16px; --r20: 20px; --r28: 28px;
+  --sh: 0 4px 24px rgba(8,22,43,.08), 0 0 0 .5px rgba(8,22,43,.08);
+  --fd: 'Fraunces', Georgia, serif;
+  --fb: 'DM Sans', sans-serif;
+  --fm: 'DM Mono', monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── Page wrapper ─────────────────────────────────── */
+.rx-page {
+  font-family: var(--fb);
+  padding: 2rem 1rem 3rem;
+  animation: rxFade .4s ease both;
+}
+@keyframes rxFade {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Top bar ──────────────────────────────────────── */
+.rx-topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 1.5rem; gap: 12px; flex-wrap: wrap;
+}
+.rx-back {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-size: .80rem; font-weight: 500; color: var(--rx-mu);
+  text-decoration: none; padding: 7px 14px;
+  background: var(--rx-white); border: .5px solid var(--rx-brd);
+  border-radius: 99px; box-shadow: 0 1px 4px rgba(8,22,43,.06);
+  transition: background .14s, color .14s, transform .14s;
+}
+.rx-back:hover {
+  background: var(--rx-off); color: var(--rx-ink);
+  text-decoration: none; transform: translateX(-2px);
+}
+.rx-actions { display: flex; gap: 8px; }
+.rx-action-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 36px; padding: 0 14px;
+  font-family: var(--fb); font-size: .78rem; font-weight: 500;
+  border-radius: 99px; text-decoration: none; border: none; cursor: pointer;
+  transition: background .14s, transform .14s, box-shadow .14s;
+}
+.rx-action-btn:active { transform: scale(.97); }
+.rx-btn-edit {
+  color: var(--rx-sky); background: rgba(26,86,164,.07);
+  border: .5px solid rgba(26,86,164,.18);
+}
+.rx-btn-edit:hover {
+  background: rgba(26,86,164,.13); color: var(--rx-sky);
+  text-decoration: none;
+}
+.rx-btn-del {
+  color: var(--rx-coral); background: var(--rx-coral-lt);
+  border: .5px solid rgba(217,79,43,.20);
+}
+.rx-btn-del:hover {
+  background: rgba(217,79,43,.14); color: var(--rx-coral);
+  text-decoration: none;
+}
+
+/* ── Prescription card ────────────────────────────── */
+.rx-card {
+  background: var(--rx-white); border-radius: var(--r28);
+  box-shadow: var(--sh); overflow: hidden;
+}
+
+/* ── Card header — dark medical banner ────────────── */
+.rx-card-header {
+  background: var(--rx-ink);
+  padding: 32px 36px 28px;
+  position: relative; overflow: hidden;
+}
+.rx-card-header::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 70% 60% at 80% 50%, rgba(26,86,164,.35) 0%, transparent 65%),
+    radial-gradient(ellipse 40% 50% at 10% 80%, rgba(10,126,106,.20) 0%, transparent 60%);
+}
+.rx-card-header::after {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='rgba(255,255,255,0.04)' stroke-width='1'%3E%3Cpath d='M28 22v16M22 28h16'/%3E%3C/g%3E%3C/svg%3E");
+}
+.rx-header-inner {
+  position: relative; z-index: 1;
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
+}
+.rx-header-left {}
+.rx-eyebrow {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-size: .65rem; font-weight: 600; letter-spacing: .09em;
+  text-transform: uppercase; color: rgba(255,255,255,.50);
+  margin-bottom: 10px;
+}
+.rx-eyebrow i { color: var(--rx-gold); font-size: .85rem; }
+.rx-title {
+  font-family: var(--fd); font-size: 1.55rem; font-weight: 400;
+  color: #fff; line-height: 1.18; letter-spacing: -.01em; margin-bottom: 6px;
+}
+.rx-title em { font-style: italic; color: #80DECC; }
+.rx-subtitle {
+  font-size: .78rem; color: rgba(255,255,255,.45); line-height: 1.55;
+}
+/* Rx symbol */
+.rx-symbol {
+  width: 64px; height: 64px; border-radius: 16px; flex-shrink: 0;
+  background: rgba(255,255,255,.08); border: .5px solid rgba(255,255,255,.14);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--fd); font-size: 1.9rem; font-weight: 500;
+  color: rgba(255,255,255,.80); letter-spacing: -.03em;
+  font-style: italic;
+}
+
+/* Date pill on header */
+.rx-date-pill {
+  position: absolute; bottom: 20px; right: 36px; z-index: 1;
+  display: inline-flex; align-items: center; gap: 7px;
+  font-size: .70rem; font-weight: 500; color: rgba(255,255,255,.60);
+  background: rgba(255,255,255,.08); border: .5px solid rgba(255,255,255,.14);
+  padding: 5px 13px; border-radius: 99px;
+}
+.rx-date-pill i { font-size: .80rem; color: var(--rx-gold); }
+
+/* ── Meta info section ────────────────────────────── */
+.rx-meta {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+  border-bottom: .5px solid var(--rx-brd);
+}
+.rx-meta-item {
+  padding: 20px 28px; display: flex; align-items: flex-start; gap: 13px;
+  border-right: .5px solid var(--rx-brd);
+}
+.rx-meta-item:nth-child(even) { border-right: none; }
+.rx-meta-item:nth-child(n+3) { border-top: .5px solid var(--rx-brd); }
+
+.rx-meta-icon {
+  width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center; font-size: .88rem;
+}
+.rx-meta-icon.sky  { background: rgba(26,86,164,.08);  color: var(--rx-sky); }
+.rx-meta-icon.teal { background: var(--rx-teal-lt);     color: var(--rx-teal); }
+.rx-meta-icon.gold { background: var(--rx-gold-lt);     color: var(--rx-gold); }
+.rx-meta-icon.coral{ background: var(--rx-coral-lt);    color: var(--rx-coral); }
+
+.rx-meta-content {}
+.rx-meta-label {
+  font-size: .62rem; font-weight: 600; letter-spacing: .07em;
+  text-transform: uppercase; color: var(--rx-hi); margin-bottom: 3px;
+}
+.rx-meta-value {
+  font-size: .875rem; font-weight: 500; color: var(--rx-ink); line-height: 1.30;
+}
+.rx-meta-link {
+  font-size: .875rem; font-weight: 500; color: var(--rx-sky);
+  text-decoration: none; display: flex; align-items: center; gap: 5px;
+  transition: color .13s;
+}
+.rx-meta-link:hover { color: var(--rx-sky2); text-decoration: underline; text-underline-offset: 2px; }
+.rx-meta-link i { font-size: .70rem; opacity: .7; }
+
+/* ── Prescription body ────────────────────────────── */
+.rx-body { padding: 28px 32px 32px; }
+
+.rx-body-eyebrow {
+  display: flex; align-items: center; gap: 9px;
+  font-size: .66rem; font-weight: 600; letter-spacing: .09em;
+  text-transform: uppercase; color: var(--rx-hi);
+  margin-bottom: 16px;
+}
+.rx-body-eyebrow::after {
+  content: ''; flex: 1; height: .5px; background: var(--rx-brd);
+}
+.rx-body-eyebrow-dot {
+  width: 6px; height: 6px; border-radius: 50%; background: var(--rx-gold); flex-shrink: 0;
+}
+
+/* Prescription text block */
+.rx-text-block {
+  background: var(--rx-off); border-radius: var(--r16);
+  border: .5px solid var(--rx-brd);
+  padding: 24px 26px;
+  position: relative;
+  overflow: hidden;
+}
+.rx-text-block::before {
+  content: '';
+  position: absolute; top: 0; left: 0; width: 3px; height: 100%;
+  background: linear-gradient(180deg, var(--rx-sky), var(--rx-teal));
+  border-radius: 3px 0 0 3px;
+}
+
+/* Parse numbered list items */
+.rx-text-block pre {
+  white-space: pre-wrap;
+  font-family: var(--fb);
+  font-size: .90rem;
+  color: var(--rx-ink);
+  line-height: 1.80;
+  margin: 0;
+}
+
+/* ── Footer strip ─────────────────────────────────── */
+.rx-footer {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 32px; gap: 12px; flex-wrap: wrap;
+  border-top: .5px solid var(--rx-brd);
+  background: var(--rx-off);
+}
+.rx-footer-info {
+  font-size: .72rem; color: var(--rx-hi);
+  display: flex; align-items: center; gap: 7px;
+}
+.rx-footer-info i { color: var(--rx-teal); }
+.rx-footer-btns { display: flex; gap: 8px; }
+.rx-footer-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 34px; padding: 0 14px;
+  font-family: var(--fb); font-size: .76rem; font-weight: 500;
+  border-radius: 99px; text-decoration: none;
+  transition: background .14s, transform .14s;
+}
+.rx-footer-btn:active { transform: scale(.97); }
+.rx-footer-btn-print {
+  color: var(--rx-sky); background: rgba(26,86,164,.07);
+  border: .5px solid rgba(26,86,164,.16);
+}
+.rx-footer-btn-print:hover {
+  background: rgba(26,86,164,.13); color: var(--rx-sky); text-decoration: none;
+}
+.rx-footer-btn-consult {
+  color: var(--rx-teal); background: var(--rx-teal-lt);
+  border: .5px solid rgba(10,126,106,.20);
+}
+.rx-footer-btn-consult:hover {
+  background: rgba(10,126,106,.14); color: var(--rx-teal); text-decoration: none;
+}
+
+/* ── Responsive ───────────────────────────────────── */
+@media (max-width: 600px) {
+  .rx-card-header { padding: 24px 22px 44px; }
+  .rx-symbol { width: 50px; height: 50px; font-size: 1.5rem; }
+  .rx-title { font-size: 1.25rem; }
+  .rx-meta { grid-template-columns: 1fr; }
+  .rx-meta-item { border-right: none !important; }
+  .rx-meta-item:nth-child(n+2) { border-top: .5px solid var(--rx-brd); }
+  .rx-body { padding: 20px 20px 24px; }
+  .rx-footer { padding: 14px 20px; }
+  .rx-date-pill { right: 22px; }
+}
+
+/* ── Print ───────────────────────────────────────── */
+@media print {
+  .rx-topbar, .rx-actions, .rx-footer-btns { display: none; }
+  .rx-card { box-shadow: none; border: 1px solid #ccc; }
+  .rx-card-header { background: #08162B !important; -webkit-print-color-adjust: exact; }
+}
+</style>
+{% endblock %}
+
+{% block contenu %}
+<div class="rx-page">
+
+  <!-- ── Top bar ── -->
+  <div class="rx-topbar">
+    <a href="{% url 'consultations:detail_consultation' prescription.consultation.pk %}" class="rx-back">
+      <i class="bi bi-arrow-left"></i> Retour à la consultation
+    </a>
+    <div class="rx-actions">
+      <a href="{% url 'prescriptions:modifier_prescription' prescription.pk %}" class="rx-action-btn rx-btn-edit">
+        <i class="bi bi-pencil"></i> Modifier
+      </a>
+      <a href="{% url 'prescriptions:supprimer_prescription' prescription.pk %}" class="rx-action-btn rx-btn-del">
+        <i class="bi bi-trash"></i> Supprimer
+      </a>
+    </div>
+  </div>
+
+  <!-- ── Main card ── -->
+  <div class="rx-card">
+
+    <!-- Banner -->
+    <div class="rx-card-header">
+      <div class="rx-header-inner">
+        <div class="rx-header-left">
+          <div class="rx-eyebrow">
+            <i class="bi bi-capsule-pill"></i>
+            Prescription médicale officielle
+          </div>
+          <h1 class="rx-title">
+            {{ prescription.consultation.patient.nom_complet }}<br>
+            <em>Ordonnance médicale</em>
+          </h1>
+          <p class="rx-subtitle">
+            {{ prescription.consultation.medecin.nom_complet }} &mdash;
+            {{ prescription.consultation.medecin.get_specialite_display }}
+          </p>
+        </div>
+        <div class="rx-symbol">℞</div>
+      </div>
+      <div class="rx-date-pill">
+        <i class="bi bi-calendar3"></i>
+        Émise le {{ prescription.date_prescription|date:"d/m/Y" }}
+      </div>
+    </div>
+
+    <!-- Meta grid -->
+    <div class="rx-meta">
+      <div class="rx-meta-item">
+        <div class="rx-meta-icon sky"><i class="bi bi-person-fill"></i></div>
+        <div class="rx-meta-content">
+          <div class="rx-meta-label">Patient</div>
+          <a href="{% url 'patients:detail_patient' prescription.consultation.patient.pk %}" class="rx-meta-link">
+            {{ prescription.consultation.patient.nom_complet }}
+            <i class="bi bi-arrow-up-right"></i>
+          </a>
+        </div>
+      </div>
+      <div class="rx-meta-item">
+        <div class="rx-meta-icon teal"><i class="bi bi-person-badge-fill"></i></div>
+        <div class="rx-meta-content">
+          <div class="rx-meta-label">Médecin prescripteur</div>
+          <div class="rx-meta-value">Dr. {{ prescription.consultation.medecin.nom_complet }}</div>
+        </div>
+      </div>
+      <div class="rx-meta-item">
+        <div class="rx-meta-icon gold"><i class="bi bi-clipboard2-pulse"></i></div>
+        <div class="rx-meta-content">
+          <div class="rx-meta-label">Consultation liée</div>
+          <a href="{% url 'consultations:detail_consultation' prescription.consultation.pk %}" class="rx-meta-link">
+            {{ prescription.consultation.date_consultation|date:"d/m/Y" }}
+            <i class="bi bi-arrow-up-right"></i>
+          </a>
+        </div>
+      </div>
+      <div class="rx-meta-item">
+        <div class="rx-meta-icon coral"><i class="bi bi-calendar-check"></i></div>
+        <div class="rx-meta-content">
+          <div class="rx-meta-label">Date de prescription</div>
+          <div class="rx-meta-value">{{ prescription.date_prescription|date:"d F Y" }}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Prescription content -->
+    <div class="rx-body">
+      <div class="rx-body-eyebrow">
+        <div class="rx-body-eyebrow-dot"></div>
+        Traitement prescrit
+      </div>
+      <div class="rx-text-block">
+        <pre>{{ prescription.prescription }}</pre>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="rx-footer">
+      <div class="rx-footer-info">
+        <i class="bi bi-shield-check"></i>
+        Document médical confidentiel — Baouly's Hospital
+      </div>
+      <div class="rx-footer-btns">
+        <a href="{% url 'consultations:detail_consultation' prescription.consultation.pk %}" class="rx-footer-btn rx-footer-btn-consult">
+          <i class="bi bi-clipboard2-pulse"></i> Voir la consultation
+        </a>
+        <a href="#" class="rx-footer-btn rx-footer-btn-print" onclick="window.print(); return false;">
+          <i class="bi bi-printer"></i> Imprimer
+        </a>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

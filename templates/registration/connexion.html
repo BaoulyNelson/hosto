@@ -1,0 +1,66 @@
+{% extends 'core/base_public.html' %}
+{% load static %}
+{% block titre %}Connexion – Baouly's Hospital{% endblock %}
+{% block styles_page %}
+<link href="{% static 'css/auth.css' %}" rel="stylesheet">
+{% endblock %}
+
+
+{% block contenu_core %}
+<div class="auth-wrapper">
+<div class="auth-card">
+
+  <div class="auth-logo"><i class="bi bi-hospital"></i></div>
+  <div class="text-center mb-4">
+    <h4 class="auth-titre">Baouly's Hospital</h4>
+    <p class="auth-sous">Système de Gestion Hospitalière</p>
+  </div>
+
+  {% if messages %}
+    {% for message in messages %}
+    <div class="alert alert-{{ message.tags }} alert-dismissible fade show mb-3 rounded-3 py-2 small" role="alert">
+      <i class="bi bi-check-circle me-1"></i>{{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    {% endfor %}
+  {% endif %}
+
+  {% if form.errors %}
+  <div class="alert alert-danger rounded-3 py-2 small mb-3">
+    <i class="bi bi-exclamation-triangle me-1"></i>
+    Identifiants incorrects. Veuillez réessayer.
+  </div>
+  {% endif %}
+
+  <form method="post" action="{% url 'registration:connexion' %}">
+    {% csrf_token %}
+    <div class="mb-3">
+      <label class="form-label">Nom d'utilisateur</label>
+      <div class="input-group">
+        <span class="input-group-text"><i class="bi bi-person text-muted"></i></span>
+        <input type="text" name="username" class="form-control"
+               placeholder="Votre identifiant" required autofocus>
+      </div>
+    </div>
+    <div class="mb-4">
+      <label class="form-label">Mot de passe</label>
+      <div class="input-group">
+        <span class="input-group-text"><i class="bi bi-lock text-muted"></i></span>
+        <input type="password" name="password" class="form-control"
+               placeholder="••••••••" required>
+      </div>
+    </div>
+    <input type="hidden" name="next" value="{{ next }}">
+    <button type="submit" class="btn btn-auth btn-auth-blue">
+      <i class="bi bi-box-arrow-in-right me-2"></i>Se connecter
+    </button>
+  </form>
+
+  <p class="text-center text-muted mt-4 mb-1" style="font-size:.82rem;">
+    Pas encore de compte ?
+    <a href="{% url 'registration:inscription' %}" class="text-primary fw-600">Créer un compte</a>
+  </p>
+  <p class="text-center auth-footer mt-2 mb-0">© 2024 Baouly's Hospital – Tous droits réservés</p>
+</div>
+</div>
+{% endblock %}

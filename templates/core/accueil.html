@@ -1,0 +1,359 @@
+{% extends 'core/base_public.html' %} {% block titre %}Accueil{% endblock %} 
+{% load static %}
+
+{% block styles_page %}
+<link rel="stylesheet" href="{% static 'css/accueil.css' %}">
+{% endblock %}
+
+
+
+{% block contenu_core %}
+
+<!-- ═══════════════════════════════════════════════════════
+     HERO
+════════════════════════════════════════════════════════ -->
+<section class="hero-wrap">
+  <div class="container hero-inner">
+    <div class="row align-items-center g-5">
+
+      <!-- Left col -->
+      <div class="col-lg-6">
+        <div class="hero-badge">
+          <i class="bi bi-hospital-fill"></i>
+          Hôpital de référence — Port-au-Prince
+        </div>
+        <h1 class="hero-h1">
+          Votre santé,<br>
+          notre <span class="accent">priorité</span><br>
+          absolue.
+        </h1>
+        <p class="hero-text">
+          Baouly's Hospital vous offre des soins médicaux de qualité
+          internationale avec une équipe de spécialistes dévoués.
+          Nous sommes là pour vous, 24h/24 et 7j/7.
+        </p>
+        <div class="hero-ctas">
+          <a href="{% url 'core:services' %}" class="btn-hero-p">
+            <i class="bi bi-heart-pulse"></i>Nos Services
+          </a>
+          <a href="{% url 'core:contact' %}" class="btn-hero-s">
+            <i class="bi bi-telephone"></i>Prendre RDV
+          </a>
+        </div>
+      </div>
+
+      <!-- Right col — stat cards -->
+      <div class="col-lg-5 offset-lg-1">
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="stat-icon teal"><i class="bi bi-people-fill"></i></div>
+            <div class="stat-num">{{ total_medecins }}+</div>
+            <div class="stat-lbl">Médecins spécialistes</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon sky"><i class="bi bi-person-heart"></i></div>
+            <div class="stat-num">{{ total_patients }}+</div>
+            <div class="stat-lbl">Patients soignés</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon coral"><i class="bi bi-alarm-fill"></i></div>
+            <div class="stat-num">24/7</div>
+            <div class="stat-lbl">Service d'urgences</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon gold"><i class="bi bi-clipboard2-pulse-fill"></i></div>
+            <div class="stat-num">{{ total_consultations }}+</div>
+            <div class="stat-lbl">Consultations</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     STATS BAND
+════════════════════════════════════════════════════════ -->
+<section class="stats-band">
+  <div class="container-fluid px-0">
+    <div class="stats-band-inner">
+      <div class="stats-band-item">
+        <div class="stats-band-num">{{ total_medecins }}+</div>
+        <div class="stats-band-lbl">Médecins</div>
+      </div>
+      <div class="stats-band-item">
+        <div class="stats-band-num">{{ total_patients }}+</div>
+        <div class="stats-band-lbl">Patients</div>
+      </div>
+      <div class="stats-band-item">
+        <div class="stats-band-num">14+</div>
+        <div class="stats-band-lbl">Spécialités</div>
+      </div>
+      <div class="stats-band-item">
+        <div class="stats-band-num">24/7</div>
+        <div class="stats-band-lbl">Urgences</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     NOS SERVICES
+════════════════════════════════════════════════════════ -->
+<section class="services-section">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="sec-eyebrow">Nos spécialités</span>
+      <h2 class="sec-h2">Des soins pour <em>chaque besoin</em></h2>
+      <div class="sec-rule mx-auto"></div>
+      <p class="sec-sub mx-auto">
+        Notre hôpital dispose de plusieurs départements spécialisés
+        pour prendre en charge toute la famille.
+      </p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-4 col-sm-6">
+        <div class="svc-card">
+          <div class="svc-icon-wrap" style="background:#EBF3FF">
+            <i class="bi bi-stethoscope" style="color:#1565C0"></i>
+          </div>
+          <h5>Médecine Générale</h5>
+          <p>Consultations générales, bilans de santé et suivi régulier pour toute la famille.</p>
+        </div>
+      </div>
+      <div class="col-md-4 col-sm-6">
+        <div class="svc-card">
+          <div class="svc-icon-wrap" style="background:#FEF0EC">
+            <i class="bi bi-heart-pulse" style="color:#C62828"></i>
+          </div>
+          <h5>Cardiologie</h5>
+          <p>Diagnostic et traitement des maladies cardiovasculaires avec équipements modernes.</p>
+        </div>
+      </div>
+      <div class="col-md-4 col-sm-6">
+        <div class="svc-card">
+          <div class="svc-icon-wrap" style="background:#F5EDF9">
+            <i class="bi bi-emoji-smile" style="color:#7B1FA2"></i>
+          </div>
+          <h5>Pédiatrie</h5>
+          <p>Soins spécialisés pour enfants et nourrissons avec une approche douce et rassurante.</p>
+        </div>
+      </div>
+      <div class="col-md-4 col-sm-6">
+        <div class="svc-card">
+          <div class="svc-icon-wrap" style="background:#FDE8F2">
+            <i class="bi bi-gender-female" style="color:#E91E63"></i>
+          </div>
+          <h5>Gynécologie</h5>
+          <p>Suivi gynécologique, maternité et planification familiale dans un cadre bienveillant.</p>
+        </div>
+      </div>
+      <div class="col-md-4 col-sm-6">
+        <div class="svc-card">
+          <div class="svc-icon-wrap" style="background:#EBF5EC">
+            <i class="bi bi-scissors" style="color:#2E7D32"></i>
+          </div>
+          <h5>Chirurgie</h5>
+          <p>Interventions chirurgicales générales et spécialisées par une équipe expérimentée.</p>
+        </div>
+      </div>
+      <div class="col-md-4 col-sm-6">
+        <div class="svc-card">
+          <div class="svc-icon-wrap" style="background:#FFF4E8">
+            <i class="bi bi-activity" style="color:#E65100"></i>
+          </div>
+          <h5>Urgences 24h/24</h5>
+          <p>Service d'urgence disponible jour et nuit pour tout cas critique.</p>
+        </div>
+      </div>
+      {% for s in services_data %}
+      <div class="col-md-4 col-sm-6">
+        <div class="svc-card">
+          <div class="svc-icon-wrap" style="background:{{ s.bg }}">
+            <i class="{{ s.icon }}" style="color:{{ s.color }}"></i>
+          </div>
+          <h5>{{ s.label }}</h5>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="text-center mt-5">
+      <a href="{% url 'core:services' %}" class="btn-sec">
+        Voir tous nos services <i class="bi bi-arrow-right"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     NOS MÉDECINS
+════════════════════════════════════════════════════════ -->
+{% if medecins_vedettes %}
+<section class="doctors-section">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="sec-eyebrow">Notre équipe</span>
+      <h2 class="sec-h2">Des médecins <em>de confiance</em></h2>
+      <div class="sec-rule mx-auto"></div>
+      <p class="sec-sub mx-auto">
+        Une équipe pluridisciplinaire à votre service,
+        qualifiée et passionnée par la médecine.
+      </p>
+    </div>
+
+    <div class="row g-4">
+      {% for medecin in medecins_vedettes %}
+      <div class="col-md-4 col-sm-6">
+        <div class="doc-card">
+          <div class="doc-card-banner"></div>
+          <div class="doc-card-body">
+            <div class="doc-avatar" style="background:linear-gradient(135deg,{% if medecin.sexe == 'F' %}#9C27B0,#E91E63{% else %}#1565C0,#00838F{% endif %})">
+              <i class="bi {% if medecin.sexe == 'F' %}bi-person-fill{% else %}bi-person-circle{% endif %}" style="font-size:1.7rem"></i>
+            </div>
+            <div class="doc-name">{{ medecin.nom_complet }}</div>
+            <span class="doc-badge">{{ medecin.get_specialite_display }}</span>
+            <div class="doc-info">
+              <i class="bi bi-telephone-fill" style="color:var(--c-sky);font-size:.75rem"></i>
+              {{ medecin.telephone }}
+            </div>
+            <a href="{% url 'core:contact' %}" class="btn-rdv">
+              <i class="bi bi-calendar-plus"></i> Prendre RDV
+            </a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="text-center mt-5">
+      <a href="{% url 'core:nos_medecins' %}" class="btn-sec">
+        Voir toute l'équipe <i class="bi bi-arrow-right"></i>
+      </a>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- ═══════════════════════════════════════════════════════
+     POURQUOI NOUS
+════════════════════════════════════════════════════════ -->
+<section class="why-section">
+  <div class="container">
+    <div class="row align-items-center g-5">
+
+      <!-- Left — reasons -->
+      <div class="col-lg-5">
+        <span class="sec-eyebrow">Pourquoi nous choisir</span>
+        <h2 class="sec-h2">La qualité des soins <em>avant tout</em></h2>
+        <div class="sec-rule"></div>
+
+        <ul class="why-list mt-4">
+          <li class="why-item">
+            <div class="why-icon"><i class="bi bi-award-fill"></i></div>
+            <div>
+              <h6>Médecins certifiés</h6>
+              <p>Tous nos praticiens sont diplômés et régulièrement formés aux nouvelles techniques médicales.</p>
+            </div>
+          </li>
+          <li class="why-item">
+            <div class="why-icon"><i class="bi bi-gear-fill"></i></div>
+            <div>
+              <h6>Équipements modernes</h6>
+              <p>Matériel médical de pointe pour un diagnostic précis et des traitements efficaces.</p>
+            </div>
+          </li>
+          <li class="why-item">
+            <div class="why-icon"><i class="bi bi-shield-check"></i></div>
+            <div>
+              <h6>Hygiène irréprochable</h6>
+              <p>Protocoles stricts de désinfection et de stérilisation dans tous nos espaces de soins.</p>
+            </div>
+          </li>
+          <li class="why-item">
+            <div class="why-icon"><i class="bi bi-people-fill"></i></div>
+            <div>
+              <h6>Accompagnement personnalisé</h6>
+              <p>Chaque patient reçoit une attention unique et un suivi adapté à sa situation.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Right — commitment panel -->
+      <div class="col-lg-7">
+        <div class="commit-panel">
+          <div class="commit-inner">
+            <h3 class="commit-h3">Nos engagements <em>envers vous</em></h3>
+            <p class="commit-sub">
+              Chaque jour, nous nous engageons à vous offrir le meilleur
+              de la médecine haïtienne dans un environnement humain et bienveillant.
+            </p>
+            <div class="commit-grid">
+              <div class="commit-item">
+                <div class="commit-check"><i class="bi bi-check-lg"></i></div>
+                Accueil chaleureux
+              </div>
+              <div class="commit-item">
+                <div class="commit-check"><i class="bi bi-check-lg"></i></div>
+                Respect de la vie privée
+              </div>
+              <div class="commit-item">
+                <div class="commit-check"><i class="bi bi-check-lg"></i></div>
+                Tarifs accessibles
+              </div>
+              <div class="commit-item">
+                <div class="commit-check"><i class="bi bi-check-lg"></i></div>
+                Suivi médical continu
+              </div>
+              <div class="commit-item">
+                <div class="commit-check"><i class="bi bi-check-lg"></i></div>
+                Résultats rapides
+              </div>
+              <div class="commit-item">
+                <div class="commit-check"><i class="bi bi-check-lg"></i></div>
+                Écoute & bienveillance
+              </div>
+            </div>
+            <a href="{% url 'core:a_propos' %}" class="btn-commit">
+              En savoir plus <i class="bi bi-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     URGENCES BANNER
+════════════════════════════════════════════════════════ -->
+<section class="urgency-section">
+  <div class="container">
+    <div class="urgency-banner">
+      <div class="urgency-inner">
+        <div class="urgency-tag">Urgence 24h/24</div>
+        <h3 class="urgency-h3">
+          Urgence médicale ?<br>
+          <em>Nous sommes là pour vous.</em>
+        </h3>
+        <p class="urgency-desc">
+          Notre service d'urgences est disponible <strong style="color:#fff">24 heures sur 24,
+          7 jours sur 7</strong>. En cas d'urgence vitale, composez immédiatement.
+        </p>
+        <div class="urgency-tel">
+          <div class="urgency-tel-icon"><i class="bi bi-telephone-fill"></i></div>
+          +509 4452-1822
+        </div>
+      </div>
+      <a href="{% url 'core:contact' %}" class="btn-urgency">
+        <i class="bi bi-geo-alt-fill"></i>Nous trouver
+      </a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

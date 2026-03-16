@@ -1,0 +1,238 @@
+{% extends 'core/base_public.html' %}
+{% load static %}
+
+{% block titre %}Mon Profil{% endblock %}
+{% block page_title %}Profil{% endblock %}
+
+{% block styles_page %}
+
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/profil.css' %}">
+{% endblock %}
+
+{% block contenu_core %}
+<div class="pp-wrap">
+
+  <!-- ══════════════════════════════════════
+       SIDEBAR
+  ═══════════════════════════════════════ -->
+  <aside class="pp-sidebar">
+
+    <!-- Identity card -->
+    <div class="pp-id-card">
+      <div class="pp-id-inner">
+        <div class="pp-avatar">
+          <i class="bi bi-person-fill"></i>
+          <div class="pp-avatar-ring"></div>
+        </div>
+        <p class="pp-name">{{ request.user.get_full_name|default:request.user.username }}</p>
+        <p class="pp-email">{{ request.user.email|default:"Aucun email renseigné" }}</p>
+        <div class="pp-role-badge">
+          {% if request.user.is_superuser %}Administrateur
+          {% elif request.user.is_staff %}Personnel médical
+          {% else %}Utilisateur{% endif %}
+        </div>
+        <div class="pp-quick-stats">
+          <div class="pp-qs-item">
+            <div class="pp-qs-num">{{ request.user.date_joined|date:"Y" }}</div>
+            <div class="pp-qs-lbl">Depuis</div>
+          </div>
+          <div class="pp-qs-item">
+            <div class="pp-qs-num">{% if request.user.is_active %}✓{% else %}✗{% endif %}</div>
+            <div class="pp-qs-lbl">Actif</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Nav links -->
+    <nav class="pp-nav-card">
+      <a href="{% url 'registration:profil' %}" class="pp-nav-item active">
+        <div class="pp-nav-icon"><i class="bi bi-person-fill"></i></div>
+        Mon profil
+      </a>
+      <a href="{% url 'registration:modifier_profil' %}" class="pp-nav-item">
+        <div class="pp-nav-icon"><i class="bi bi-pencil-fill"></i></div>
+        Modifier le profil
+      </a>
+      <a href="#securite" class="pp-nav-item">
+        <div class="pp-nav-icon"><i class="bi bi-shield-lock-fill"></i></div>
+        Sécurité
+      </a>
+      <a href="{% url 'registration:confirmer_deconnexion' %}" class="pp-nav-item danger">
+        <div class="pp-nav-icon"><i class="bi bi-box-arrow-left"></i></div>
+        Déconnexion
+      </a>
+    </nav>
+
+  </aside>
+
+  <!-- ══════════════════════════════════════
+       MAIN CONTENT
+  ═══════════════════════════════════════ -->
+  <main class="pp-main">
+
+    <!-- ── Informations personnelles ── -->
+    <div class="pp-card">
+      <div class="pp-card-head">
+        <div class="pp-card-title">
+          <div class="pp-card-title-icon"><i class="bi bi-person-lines-fill"></i></div>
+          Informations personnelles
+        </div>
+        <a href="{% url 'registration:modifier_profil' %}" class="pp-card-link">
+          <i class="bi bi-pencil"></i> Modifier
+        </a>
+      </div>
+      <div class="pp-card-body">
+        <div class="pp-info-row">
+          <div class="pp-info-icon sky"><i class="bi bi-at"></i></div>
+          <div class="pp-info-content">
+            <div class="pp-info-label">Nom d'utilisateur</div>
+            <div class="pp-info-value">{{ request.user.username }}</div>
+          </div>
+        </div>
+        <div class="pp-info-row">
+          <div class="pp-info-icon teal"><i class="bi bi-person"></i></div>
+          <div class="pp-info-content">
+            <div class="pp-info-label">Prénom</div>
+            <div class="pp-info-value {% if not request.user.first_name %}empty{% endif %}">
+              {{ request.user.first_name|default:"Non renseigné" }}
+            </div>
+          </div>
+        </div>
+        <div class="pp-info-row">
+          <div class="pp-info-icon teal"><i class="bi bi-person-badge"></i></div>
+          <div class="pp-info-content">
+            <div class="pp-info-label">Nom de famille</div>
+            <div class="pp-info-value {% if not request.user.last_name %}empty{% endif %}">
+              {{ request.user.last_name|default:"Non renseigné" }}
+            </div>
+          </div>
+        </div>
+        <div class="pp-info-row">
+          <div class="pp-info-icon gold"><i class="bi bi-envelope"></i></div>
+          <div class="pp-info-content">
+            <div class="pp-info-label">Adresse e-mail</div>
+            <div class="pp-info-value {% if not request.user.email %}empty{% endif %}">
+              {{ request.user.email|default:"Non renseigné" }}
+            </div>
+          </div>
+        </div>
+        <div class="pp-info-row">
+          <div class="pp-info-icon mu"><i class="bi bi-calendar3"></i></div>
+          <div class="pp-info-content">
+            <div class="pp-info-label">Membre depuis</div>
+            <div class="pp-info-value">{{ request.user.date_joined|date:"d F Y" }}</div>
+          </div>
+        </div>
+        <div class="pp-info-row">
+          <div class="pp-info-icon mu"><i class="bi bi-clock-history"></i></div>
+          <div class="pp-info-content">
+            <div class="pp-info-label">Dernière connexion</div>
+            <div class="pp-info-value">{{ request.user.last_login|date:"d/m/Y à H:i"|default:"—" }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Sécurité ── -->
+    <div class="pp-card" id="securite">
+      <div class="pp-card-head">
+        <div class="pp-card-title">
+          <div class="pp-card-title-icon" style="background:rgba(10,126,106,.08);color:var(--p-teal)">
+            <i class="bi bi-shield-check"></i>
+          </div>
+          Sécurité du compte
+        </div>
+      </div>
+      <div class="pp-card-body">
+        <div class="pp-sec-row">
+          <div class="pp-sec-left">
+            <div class="pp-sec-icon" style="background:var(--p-teal-lt);color:var(--p-teal)">
+              <i class="bi bi-key-fill"></i>
+            </div>
+            <div>
+              <div class="pp-sec-label">Mot de passe</div>
+              <div class="pp-sec-sub">Dernière modification inconnue</div>
+            </div>
+          </div>
+          <span class="pp-sec-badge ok">Défini</span>
+        </div>
+        <div class="pp-sec-row">
+          <div class="pp-sec-left">
+            <div class="pp-sec-icon" style="background:var(--p-gold-lt);color:var(--p-gold)">
+              <i class="bi bi-envelope-check"></i>
+            </div>
+            <div>
+              <div class="pp-sec-label">Email de récupération</div>
+              <div class="pp-sec-sub">{{ request.user.email|default:"Aucun email configuré" }}</div>
+            </div>
+          </div>
+          <span class="pp-sec-badge {% if request.user.email %}ok{% else %}warn{% endif %}">
+            {% if request.user.email %}Configuré{% else %}Manquant{% endif %}
+          </span>
+        </div>
+        <div class="pp-sec-row">
+          <div class="pp-sec-left">
+            <div class="pp-sec-icon" style="background:rgba(26,86,164,.08);color:var(--p-sky)">
+              <i class="bi bi-person-check-fill"></i>
+            </div>
+            <div>
+              <div class="pp-sec-label">Statut du compte</div>
+              <div class="pp-sec-sub">Accès aux fonctionnalités de l'hôpital</div>
+            </div>
+          </div>
+          <span class="pp-sec-badge {% if request.user.is_active %}ok{% else %}warn{% endif %}">
+            {% if request.user.is_active %}Actif{% else %}Inactif{% endif %}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Activité récente ── -->
+    <div class="pp-card">
+      <div class="pp-card-head">
+        <div class="pp-card-title">
+          <div class="pp-card-title-icon" style="background:rgba(200,146,42,.08);color:var(--p-gold)">
+            <i class="bi bi-activity"></i>
+          </div>
+          Activité récente
+        </div>
+      </div>
+      <div class="pp-timeline">
+        <div class="pp-tl-item">
+          <div class="pp-tl-dot-col">
+            <div class="pp-tl-dot" style="background:var(--p-teal)"></div>
+            <div class="pp-tl-line"></div>
+          </div>
+          <div>
+            <div class="pp-tl-title">Connexion au système</div>
+            <div class="pp-tl-date">{{ request.user.last_login|date:"d/m/Y à H:i"|default:"Date inconnue" }}</div>
+          </div>
+        </div>
+        <div class="pp-tl-item">
+          <div class="pp-tl-dot-col">
+            <div class="pp-tl-dot" style="background:var(--p-sky)"></div>
+            <div class="pp-tl-line"></div>
+          </div>
+          <div>
+            <div class="pp-tl-title">Compte créé</div>
+            <div class="pp-tl-date">{{ request.user.date_joined|date:"d F Y" }}</div>
+          </div>
+        </div>
+        <div class="pp-tl-item">
+          <div class="pp-tl-dot-col">
+            <div class="pp-tl-dot" style="background:var(--p-hi)"></div>
+            <div class="pp-tl-line"></div>
+          </div>
+          <div>
+            <div class="pp-tl-title">Baouly's Hospital — Port-au-Prince</div>
+            <div class="pp-tl-date">Système de gestion hospitalière</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+{% endblock %}

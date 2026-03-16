@@ -1,0 +1,288 @@
+{% extends 'core/base_public.html' %} 
+{% load static %}
+
+{% block titre %}Nos Services{% endblock%}
+{% block styles_page %} 
+<link rel="stylesheet" href="{% static 'css/services.css' %}">
+{% endblock %} {% block contenu_core %}
+
+<section class="hero-page">
+  <div class="container text-center">
+    <span
+      class="badge mb-3"
+      style="
+        background: rgba(255, 255, 255, 0.15);
+        color: #fff;
+        padding: 6px 16px;
+        border-radius: 30px;
+      "
+      >Ce que nous offrons</span
+    >
+    <h1
+      style="
+        font-family: &quot;Playfair Display&quot;, serif;
+        font-size: 2.8rem;
+        font-weight: 700;
+      "
+    >
+      Nos Services Médicaux
+    </h1>
+    <p
+      class="mt-3"
+      style="
+        opacity: 0.85;
+        max-width: 580px;
+        margin: 0 auto;
+        font-size: 1.05rem;
+      "
+    >
+      Une gamme complète de spécialités médicales pour répondre à tous vos
+      besoins de santé.
+    </p>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4">
+        <div class="service-detail-card">
+          <div class="card-top" style="background: #e3f2fd">
+            <div class="serv-icone-grand" style="background: #1565c0">
+              <i class="bi bi-stethoscope text-white"></i>
+            </div>
+            <div>
+              <h5 class="fw-700 mb-1" style="color: #0a2e6e">
+                Médecine Générale
+              </h5>
+              <span class="badge-spec">Généraliste</span>
+            </div>
+          </div>
+          <div class="p-4">
+            <p class="text-muted small">
+              Consultations générales, bilans de santé complets, vaccination,
+              gestion des maladies chroniques et soins de premier recours.
+            </p>
+            <ul class="list-unstyled small text-muted">
+              <li class="mb-1">
+                <i class="bi bi-check2 text-success me-1"></i>Consultation
+                générale
+              </li>
+              <li class="mb-1">
+                <i class="bi bi-check2 text-success me-1"></i>Bilan de santé
+                annuel
+              </li>
+              <li class="mb-1">
+                <i class="bi bi-check2 text-success me-1"></i>Vaccination adulte
+                & enfant
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="service-detail-card">
+          <div class="card-top" style="background: #fce4ec">
+            <div class="serv-icone-grand" style="background: #c62828">
+              <i class="bi bi-heart-pulse text-white"></i>
+            </div>
+            <div>
+              <h5 class="fw-700 mb-1" style="color: #0a2e6e">Cardiologie</h5>
+              <span class="badge-spec">Spécialiste</span>
+            </div>
+          </div>
+          <div class="p-4">
+            <p class="text-muted small">
+              Diagnostic et prise en charge des maladies du cœur et des
+              vaisseaux sanguins avec des équipements modernes.
+            </p>
+            <ul class="list-unstyled small text-muted">
+              <li class="mb-1">
+                <i class="bi bi-check2 text-success me-1"></i
+                >Électrocardiogramme (ECG)
+              </li>
+              <li class="mb-1">
+                <i class="bi bi-check2 text-success me-1"></i>Echocardiographie
+              </li>
+              <li class="mb-1">
+                <i class="bi bi-check2 text-success me-1"></i>Holter tensionnel
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="service-detail-card">
+          <div class="card-top" style="background: #f3e5f5">
+            <div class="serv-icone-grand" style="background: #7b1fa2">
+              <i class="bi bi-emoji-smile text-white"></i>
+            </div>
+            <div>
+              <h5 class="fw-700 mb-1" style="color: #0a2e6e">Pédiatrie</h5>
+              <span class="badge-spec">Enfants</span>
+            </div>
+          </div>
+          <div class="p-4">
+            <p class="text-muted small">
+              Soins médicaux dédiés aux enfants de la naissance à l'adolescence,
+              dans un environnement adapté et rassurant.
+            </p>
+            <ul class="list-unstyled small text-muted">
+              <li class="mb-1">
+                <i class="bi bi-check2 text-success me-1"></i>Suivi de
+                croissance
+              </li>
+              <li class="mb-1">
+                <i class="bi bi-check2 text-success me-1"></i>Carnet de
+                vaccination
+              </li>
+              <li class="mb-1">
+                <i class="bi bi-check2 text-success me-1"></i>Pathologies
+                pédiatriques
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="service-detail-card">
+          <div class="card-top" style="background: #fce4ec">
+            <div class="serv-icone-grand" style="background: #e91e63">
+              <i class="bi bi-gender-female text-white"></i>
+            </div>
+            <div>
+              <h5 class="fw-700 mb-1" style="color: #0a2e6e">Gynécologie</h5>
+              <span class="badge-spec">Femmes</span>
+            </div>
+          </div>
+          <div class="p-4">
+            <p class="text-muted small">
+              Suivi gynécologique complet, maternité, planification familiale et
+              accompagnement de la grossesse.
+            </p>
+            <ul class="list-unstyled small text-muted">
+              <li class="mb-1">
+                <i class="bi bi-check2 text-success me-1"></i>Suivi de grossesse
+              </li>
+              <li class="mb-1">
+                <i class="bi bi-check2 text-success me-1"></i>Échographie
+                obstétricale
+              </li>
+              <li class="mb-1">
+                <i class="bi bi-check2 text-success me-1"></i>Consultation
+                gynécologique
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="service-detail-card">
+          <div class="card-top" style="background: #e8f5e9">
+            <div class="serv-icone-grand" style="background: #2e7d32">
+              <i class="bi bi-scissors text-white"></i>
+            </div>
+            <div>
+              <h5 class="fw-700 mb-1" style="color: #0a2e6e">Chirurgie</h5>
+              <span class="badge-spec">Bloc opératoire</span>
+            </div>
+          </div>
+          <div class="p-4">
+            <p class="text-muted small">
+              Interventions chirurgicales générales et spécialisées réalisées
+              dans un bloc opératoire équipé aux normes.
+            </p>
+            <ul class="list-unstyled small text-muted">
+              <li class="mb-1">
+                <i class="bi bi-check2 text-success me-1"></i>Chirurgie générale
+              </li>
+              <li class="mb-1">
+                <i class="bi bi-check2 text-success me-1"></i>Chirurgie
+                orthopédique
+              </li>
+              <li class="mb-1">
+                <i class="bi bi-check2 text-success me-1"></i>Suivi
+                post-opératoire
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="service-detail-card" style="border: 2px solid #e53935">
+          <div class="card-top" style="background: #ffebee">
+            <div class="serv-icone-grand" style="background: #c62828">
+              <i class="bi bi-activity text-white"></i>
+            </div>
+            <div>
+              <h5 class="fw-700 mb-1" style="color: #c62828">
+                Urgences 24h/24
+              </h5>
+              <span class="badge bg-danger">Disponible maintenant</span>
+            </div>
+          </div>
+          <div class="p-4">
+            <p class="text-muted small">
+              Service d'urgences médicales opérationnel en permanence. Toute
+              détresse médicale est prise en charge immédiatement.
+            </p>
+            <div class="mt-2 p-3 rounded" style="background: #fff5f5">
+              <div class="fw-700 text-danger" style="font-size: 1.3rem">
+                <i class="bi bi-telephone-fill me-2"></i>+509 4452-1822
+              </div>
+              <div class="small text-muted mt-1">Ligne d'urgence directe</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HORAIRES -->
+<section class="py-5" style="background: var(--gris-clair)">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-6">
+        <div class="text-center mb-4">
+          <h2 class="section-titre">Nos Horaires</h2>
+          <div class="ligne-couleur"></div>
+        </div>
+        <div class="card border-0 shadow-sm" style="border-radius: 16px">
+          <div class="card-body p-4">
+            <div class="horaire-item">
+              <span>Lundi – Vendredi</span><strong>7h00 – 20h00</strong>
+            </div>
+            <div class="horaire-item">
+              <span>Samedi</span><strong>8h00 – 18h00</strong>
+            </div>
+            <div class="horaire-item">
+              <span>Dimanche</span><strong>9h00 – 14h00</strong>
+            </div>
+            <div class="horaire-item border-0">
+              <span class="text-danger fw-600"
+                ><i class="bi bi-alarm me-1"></i>Urgences</span
+              >
+              <strong class="text-danger">24h/24 — 7j/7</strong>
+            </div>
+          </div>
+        </div>
+        <div class="text-center mt-4">
+          <a
+            href="{% url 'core:contact' %}"
+            class="btn btn-primary rounded-pill px-4"
+          >
+            <i class="bi bi-calendar-check me-2"></i>Prendre rendez-vous
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

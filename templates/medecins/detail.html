@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% block titre %}{{ medecin }}{% endblock %}
+{% block page_title %}Fiche Médecin{% endblock %}
+{% block contenu %}
+<div class="row g-3">
+  <div class="col-lg-4">
+    <div class="card">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <span><i class="bi bi-person-badge me-2"></i>Informations</span>
+        <a href="{% url 'medecins:modifier_medecin' medecin.pk %}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+      </div>
+      <div class="card-body">
+        <div class="text-center mb-3">
+          <div style="width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#00838f,#00acc1);display:flex;align-items:center;justify-content:center;margin:0 auto;color:#fff;font-size:1.6rem;">
+            <i class="bi bi-person-badge"></i>
+          </div>
+          <h5 class="mt-2 mb-0 fw-700">{{ medecin.nom_complet }}</h5>
+          <span class="badge-specialite mt-1 d-inline-block">{{ medecin.get_specialite_display }}</span>
+        </div>
+        <ul class="list-unstyled small">
+          <li class="mb-2"><i class="bi bi-telephone me-2 text-muted"></i>{{ medecin.telephone }}</li>
+          <li class="mb-2"><i class="bi bi-envelope me-2 text-muted"></i>{{ medecin.email }}</li>
+
+          <li class="mb-2">
+            {% if medecin.sexe == "F" %}
+              <i class="bi bi-gender-female me-2 text-muted"></i> Femme
+            {% else %}
+              <i class="bi bi-gender-male me-2 text-muted"></i> Homme
+            {% endif %}
+          </li>
+
+          <li class="mb-2"><i class="bi bi-geo-alt me-2 text-muted"></i>{{ medecin.adresse }}</li>
+          <li class="text-muted"><i class="bi bi-calendar me-2"></i>{{ medecin.date_creation|date:"d/m/Y" }}</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-8">
+    <div class="card">
+      <div class="card-header"><i class="bi bi-clipboard2-pulse me-2"></i>Consultations effectuées</div>
+      <div class="card-body p-0">
+        <table class="table table-hover align-middle mb-0">
+          <thead><tr><th>Date</th><th>Patient</th><th>Dossier</th><th>Diagnostic</th><th>Actions</th></tr></thead>
+          <tbody>
+            {% for c in page_obj %}
+            <tr>
+              <td class="small text-muted">{{ c.date_consultation|date:"d/m/Y" }}</td>
+              <td><a href="{% url 'patients:detail_patient' c.patient.pk %}" class="text-decoration-none">{{ c.patient.nom_complet }}</a></td>
+              <td><span class="badge bg-light text-dark">{{ c.dossier.code }}</span></td>
+              <td class="small" style="max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ c.diagnostic }}</td>
+              <td><a href="{% url 'consultations:detail_consultation' c.pk %}" class="btn btn-sm btn-outline-primary py-0 px-2"><i class="bi bi-eye"></i></a></td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="5" class="text-center text-muted py-4">Aucune consultation.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <div class="card-footer bg-white">{% include 'partials/pagination.html' %}</div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,212 @@
+  
+:root {
+  --bleu-fonce: #4caf50;
+  --bleu-vif: #06623c;
+  --bleu-clair: #1e88e5;
+  --cyan: #00acc1;
+  --blanc: #ffffff;
+  --gris-clair: #f4f7fb;
+  --texte: #1e293b;
+  --texte-doux: #64748b;
+}
+* {
+  font-family: "Inter", sans-serif;
+}
+h1,
+h2,
+h3,
+.titre-serif {
+  font-family: "Playfair Display", serif;
+}
+
+/* ---- NAVBAR ---- */
+.navbar-publique {
+  background: rgba(10, 46, 110, 0.97);
+  backdrop-filter: blur(10px);
+   /* Effet flou */
+  -webkit-backdrop-filter: blur(12px); /* Safari / iOS */
+  backdrop-filter: blur(12px);         /* Autres navigateurs */
+
+
+  padding: 14px 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.25);
+}
+.navbar-brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+.logo-cercle {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1e88e5, #00acc1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 1.2rem;
+}
+.brand-nom {
+  font-family: "Playfair Display", serif;
+  color: #fff;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.brand-sous {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.7rem;
+  letter-spacing: 0.5px;
+}
+.navbar-publique .nav-link {
+  color: rgba(255, 255, 255, 0.85) !important;
+  font-weight: 500;
+  font-size: 0.88rem;
+  padding: 6px 14px !important;
+  border-radius: 6px;
+  transition: all 0.2s;
+}
+.navbar-publique .nav-link:hover,
+.navbar-publique .nav-link.active {
+  color: #fff !important;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+
+/* ---- FOOTER ---- */
+.footer-pub {
+  background: var(--bleu-fonce);
+  color: rgba(255, 255, 255, 0.8);
+  padding: 60px 0 24px;
+}
+.footer-pub h5 {
+  color: #fff;
+  font-family: "Playfair Display", serif;
+  margin-bottom: 16px;
+}
+.footer-pub a {
+  color: rgba(255, 255, 255, 0.65);
+  text-decoration: none;
+  font-size: 0.88rem;
+  transition: color 0.2s;
+}
+.footer-pub a:hover {
+  color: #fff;
+}
+.footer-pub li {
+  margin-bottom: 8px;
+}
+.footer-bas {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  margin-top: 40px;
+  padding-top: 20px;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.45);
+}
+.footer-social a {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  text-decoration: none;
+  font-size: 1rem;
+  transition: background 0.2s;
+}
+.footer-social a:hover {
+  background: var(--cyan);
+}
+
+/* ---- Utilitaires ---- */
+.section-titre {
+  font-size: 2rem;
+  color: var(--bleu-fonce);
+  font-weight: 700;
+}
+.section-sous {
+  color: var(--texte-doux);
+  max-width: 560px;
+  margin: 0 auto;
+}
+.badge-spec {
+  background: #e8f4fd;
+  color: #1565c0;
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.ligne-couleur {
+  width: 60px;
+  height: 4px;
+  background: linear-gradient(90deg, #1e88e5, #00acc1);
+  border-radius: 2px;
+  margin: 12px auto 20px;
+}
+
+/* ---- BOTTOM NAV MOBILE ---- */
+.bottom-nav {
+  display: none;
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: rgba(10, 46, 110, 0.97);
+  backdrop-filter: blur(10px);
+   /* Effet flou */
+  -webkit-backdrop-filter: blur(12px); /* Safari / iOS */
+  backdrop-filter: blur(12px);         /* Autres navigateurs */
+
+
+  z-index: 1000;
+  padding: 8px 0 12px;
+  box-shadow: 0 -2px 20px rgba(0,0,0,0.3);
+  border-top: 3px solid rgba(240, 17, 5, 0.9);
+}
+.bottom-nav-items {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+.bottom-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  text-decoration: none;
+  color: rgba(255,255,255,0.55);
+  font-size: 0.65rem;
+  font-weight: 500;
+  padding: 4px 12px;
+  border-radius: 10px;
+  transition: all 0.2s;
+  min-width: 56px;
+}
+.bottom-nav-item i {
+  font-size: 1.35rem;
+  line-height: 1;
+}
+.bottom-nav-item.active,
+.bottom-nav-item:hover {
+  color: #fff;
+}
+.bottom-nav-item.active i {
+  color: #00acc1;
+}
+.bottom-nav-item.active span {
+  color: #00acc1;
+  font-weight: 600;
+}
+
+/* Affichage uniquement mobile */
+@media (max-width: 991px) {
+  .bottom-nav { display: block; }
+  body { padding-bottom: 72px; }  /* évite que le contenu passe sous la barre */
+  .navbar-publique { display: none; }  /* cache la navbar top sur mobile */
+}

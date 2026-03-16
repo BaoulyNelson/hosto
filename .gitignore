@@ -1,0 +1,39 @@
+# Environnement virtuel
+env/
+venv/
+.venv/
+
+# Variables d'environnement (CONFIDENTIEL)
+.env
+
+# Fichiers Python compilés
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Base de données SQLite (si utilisée en dev)
+*.sqlite3
+db.sqlite3
+
+# Fichiers statiques collectés
+staticfiles/
+
+# Fichiers médias uploadés
+media/
+
+# Logs
+*.log
+logs/
+
+# IDE
+.vscode/
+.idea/
+*.sublime-*
+
+# Windows
+Thumbs.db
+desktop.ini
+
+# Migrations (optionnel - garder en version control)
+# */migrations/*.py
+# !*/migrations/__init__.py

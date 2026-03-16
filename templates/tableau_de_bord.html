@@ -1,0 +1,143 @@
+{% extends 'base.html' %}
+{% block titre %}Tableau de Bord{% endblock %}
+{% block page_title %}Tableau de Bord{% endblock %}
+
+{% block contenu %}
+<div class="row g-3 mb-4">
+  <!-- Stat : Patients -->
+  <div class="col-sm-6 col-xl-3">
+    <div class="stat-card" style="background: linear-gradient(135deg,#1565c0,#1e88e5);">
+      <div class="d-flex justify-content-between align-items-start">
+        <div>
+          <div class="stat-number">{{ total_patients }}</div>
+          <div class="stat-label">Patients enregistrés</div>
+        </div>
+        <i class="bi bi-people stat-icon"></i>
+      </div>
+      <a href="{% url 'patients:liste_patients' %}" class="btn btn-sm btn-light mt-3 rounded-pill px-3" style="font-size:.78rem;">
+        Voir tous <i class="bi bi-arrow-right"></i>
+      </a>
+    </div>
+  </div>
+  <!-- Stat : Médecins -->
+  <div class="col-sm-6 col-xl-3">
+    <div class="stat-card" style="background: linear-gradient(135deg,#00838f,#00acc1);">
+      <div class="d-flex justify-content-between align-items-start">
+        <div>
+          <div class="stat-number">{{ total_medecins }}</div>
+          <div class="stat-label">Médecins actifs</div>
+        </div>
+        <i class="bi bi-person-badge stat-icon"></i>
+      </div>
+      <a href="{% url 'medecins:liste_medecins' %}" class="btn btn-sm btn-light mt-3 rounded-pill px-3" style="font-size:.78rem;">
+        Voir tous <i class="bi bi-arrow-right"></i>
+      </a>
+    </div>
+  </div>
+  <!-- Stat : Consultations -->
+  <div class="col-sm-6 col-xl-3">
+    <div class="stat-card" style="background: linear-gradient(135deg,#558b2f,#7cb342);">
+      <div class="d-flex justify-content-between align-items-start">
+        <div>
+          <div class="stat-number">{{ total_consultations }}</div>
+          <div class="stat-label">Consultations totales</div>
+        </div>
+        <i class="bi bi-clipboard2-pulse stat-icon"></i>
+      </div>
+      <a href="{% url 'consultations:liste_consultations' %}" class="btn btn-sm btn-light mt-3 rounded-pill px-3" style="font-size:.78rem;">
+        Voir toutes <i class="bi bi-arrow-right"></i>
+      </a>
+    </div>
+  </div>
+  <!-- Stat : Dossiers -->
+  <div class="col-sm-6 col-xl-3">
+    <div class="stat-card" style="background: linear-gradient(135deg,#6a1b9a,#9c27b0);">
+      <div class="d-flex justify-content-between align-items-start">
+        <div>
+          <div class="stat-number">{{ total_dossiers }}</div>
+          <div class="stat-label">Dossiers médicaux</div>
+        </div>
+        <i class="bi bi-folder2-open stat-icon"></i>
+      </div>
+      <a href="{% url 'dossiers:liste_dossiers' %}" class="btn btn-sm btn-light mt-3 rounded-pill px-3" style="font-size:.78rem;">
+        Voir tous <i class="bi bi-arrow-right"></i>
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3">
+  <!-- Derniers patients -->
+  <div class="col-lg-7">
+    <div class="card">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <span><i class="bi bi-clock-history me-2 text-primary"></i>Derniers Patients Enregistrés</span>
+        <a href="{% url 'patients:creer_patient' %}" class="btn btn-sm btn-hopital">
+          <i class="bi bi-plus"></i> Nouveau
+        </a>
+      </div>
+      <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+          <thead>
+            <tr>
+              <th>#</th><th>Nom Complet</th><th>Sexe</th><th>Téléphone</th><th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for patient in derniers_patients %}
+            <tr>
+              <td class="text-muted small">{{ patient.id }}</td>
+              <td><a href="{% url 'patients:detail_patient' patient.pk %}" class="text-decoration-none fw-500">{{ patient.nom_complet }}</a></td>
+              <td>
+                {% if patient.sexe == 'M' %}
+                  <span class="badge bg-primary bg-opacity-10 text-primary">Masculin</span>
+                {% else %}
+                  <span class="badge bg-danger bg-opacity-10 text-danger">Féminin</span>
+                {% endif %}
+              </td>
+              <td class="text-muted small">{{ patient.telephone }}</td>
+              <td>
+                <a href="{% url 'patients:detail_patient' patient.pk %}" class="btn btn-sm btn-outline-primary py-0 px-2">
+                  <i class="bi bi-eye"></i>
+                </a>
+              </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="5" class="text-center text-muted py-4">Aucun patient enregistré.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Accès rapides -->
+  <div class="col-lg-5">
+    <div class="card h-100">
+      <div class="card-header">
+        <i class="bi bi-lightning-charge me-2 text-warning"></i>Accès Rapides
+      </div>
+      <div class="card-body d-grid gap-2">
+        <a href="{% url 'patients:creer_patient' %}" class="btn btn-outline-primary text-start">
+          <i class="bi bi-person-plus me-2"></i>Enregistrer un Patient
+        </a>
+        <a href="{% url 'medecins:creer_medecin' %}" class="btn btn-outline-info text-start">
+          <i class="bi bi-person-badge me-2"></i>Enregistrer un Médecin
+        </a>
+        <a href="{% url 'dossiers:creer_dossier' %}" class="btn btn-outline-secondary text-start">
+          <i class="bi bi-folder-plus me-2"></i>Créer un Dossier
+        </a>
+        <a href="{% url 'consultations:creer_consultation' %}" class="btn btn-outline-success text-start">
+          <i class="bi bi-clipboard2-plus me-2"></i>Nouvelle Consultation
+        </a>
+        <a href="{% url 'prescriptions:creer_prescription' %}" class="btn btn-outline-warning text-start">
+          <i class="bi bi-capsule me-2"></i>Nouvelle Prescription
+        </a>
+        <a href="{% url 'dossiers:rechercher_dossier_patient' %}" class="btn btn-outline-dark text-start">
+          <i class="bi bi-search me-2"></i>Rechercher un Dossier
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

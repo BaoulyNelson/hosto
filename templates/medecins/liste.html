@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% block titre %}Médecins{% endblock %}
+{% block page_title %}Gestion des Médecins{% endblock %}
+{% block contenu %}
+<div class="card">
+  <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+    <span><i class="bi bi-person-badge me-2"></i>Médecins <span class="badge bg-info ms-1">{{ total }}</span></span>
+    <div class="d-flex gap-2 flex-wrap">
+      <form class="d-flex gap-2" method="get">
+        <select name="specialite" class="form-select form-select-sm" style="min-width:160px;" onchange="this.form.submit()">
+          <option value="">Toutes les spécialités</option>
+          {% for val, label in specialites %}
+            <option value="{{ val }}" {% if val == specialite %}selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+        <div class="input-group input-group-sm">
+          <input type="text" name="q" value="{{ recherche }}" class="form-control" placeholder="Rechercher...">
+          <button class="btn btn-outline-secondary" type="submit"><i class="bi bi-search"></i></button>
+          {% if recherche or specialite %}<a href="{% url 'medecins:liste_medecins' %}" class="btn btn-outline-danger"><i class="bi bi-x"></i></a>{% endif %}
+        </div>
+      </form>
+      <a href="{% url 'medecins:creer_medecin' %}" class="btn btn-sm btn-hopital">
+        <i class="bi bi-plus me-1"></i>Nouveau
+      </a>
+    </div>
+  </div>
+  <div class="card-body p-0">
+    <table class="table table-hover align-middle mb-0">
+      <thead>
+        <tr><th>#</th><th>Nom</th><th>Prénom</th><th>Sexe</th><th>Spécialité</th><th>Téléphone</th><th>Email</th><th>Actions</th></tr>
+      </thead>
+      <tbody>
+        {% for medecin in page_obj %}
+        <tr>
+          <td class="text-muted small">{{ medecin.id }}</td>
+          <td class="fw-600">{{ medecin.nom }}</td>
+          <td>{{ medecin.prenom }}</td>
+          <td>
+            {% if medecin.sexe == 'M' %}
+              <span class="badge bg-primary bg-opacity-10 text-primary">♂ Masculin</span>
+            {% else %}
+              <span class="badge bg-danger bg-opacity-10 text-danger">♀ Féminin</span>
+            {% endif %}
+          </td>
+          <td><span class="badge-specialite">{{ medecin.get_specialite_display }}</span></td>
+          <td class="small text-muted">{{ medecin.telephone }}</td>
+
+
+          <td class="small text-muted">{{ medecin.email }}</td>
+          <td>
+            <div class="btn-group btn-group-sm">
+              <a href="{% url 'medecins:detail_medecin' medecin.pk %}" class="btn btn-outline-primary" title="Voir"><i class="bi bi-eye"></i></a>
+              <a href="{% url 'medecins:modifier_medecin' medecin.pk %}" class="btn btn-outline-secondary" title="Modifier"><i class="bi bi-pencil"></i></a>
+              <a href="{% url 'medecins:supprimer_medecin' medecin.pk %}" class="btn btn-outline-danger" title="Supprimer"><i class="bi bi-trash"></i></a>
+            </div>
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="7" class="text-center text-muted py-5">
+          <i class="bi bi-person-badge fs-3 d-block mb-2"></i>Aucun médecin trouvé.
+          <a href="{% url 'medecins:creer_medecin' %}">Enregistrer le premier médecin</a>
+        </td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div class="card-footer bg-white">{% include 'partials/pagination.html' %}</div>
+</div>
+{% endblock %}

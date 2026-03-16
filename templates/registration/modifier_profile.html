@@ -1,0 +1,183 @@
+{% extends 'core/base_public.html' %}
+
+{% load static %}
+
+{% block titre %}Modifier le profil{% endblock %}
+{% block page_title %}Modifier le profil{% endblock %}
+
+{% block styles_page %}
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/modifier_profil.css' %}">
+
+{% endblock %}
+
+{% block contenu_core %}
+<div class="mp-wrap">
+
+  <!-- ══════════════════════════════════════
+       SIDEBAR
+  ═══════════════════════════════════════ -->
+  <aside class="mp-sidebar">
+
+    <!-- Profile completion card -->
+    <div class="mp-progress-card">
+      <div class="mp-prog-inner">
+        <div class="mp-prog-eyebrow">Profil</div>
+        <h3 class="mp-prog-title">Complétez <em>votre profil</em></h3>
+        <p class="mp-prog-sub">Un profil complet permet une meilleure prise en charge et facilite les communications.</p>
+
+        <!-- Completion bar — calculée côté template -->
+        {% with filled=0 %}
+        {% if request.user.first_name %}{% with filled=filled|add:25 %}{% endwith %}{% endif %}
+        {% if request.user.last_name %}{% with filled=filled|add:25 %}{% endwith %}{% endif %}
+        {% if request.user.email %}{% with filled=filled|add:25 %}{% endwith %}{% endif %}
+        {% endwith %}
+        <div class="mp-prog-bar-wrap">
+          <div class="mp-prog-bar" style="width:
+            {% if request.user.first_name and request.user.last_name and request.user.email %}100
+            {% elif request.user.first_name and request.user.last_name %}75
+            {% elif request.user.first_name or request.user.last_name %}50
+            {% elif request.user.email %}25
+            {% else %}10{% endif %}%"></div>
+        </div>
+        <div class="mp-prog-pct">
+          <span>Complété</span>
+          <span>
+            {% if request.user.first_name and request.user.last_name and request.user.email %}100%
+            {% elif request.user.first_name and request.user.last_name %}75%
+            {% elif request.user.first_name or request.user.last_name %}50%
+            {% elif request.user.email %}25%
+            {% else %}10%{% endif %}
+          </span>
+        </div>
+
+        <div class="mp-tips">
+          <div class="mp-tip">
+            <div class="mp-tip-dot"></div>
+            Renseignez votre prénom et nom pour personnaliser votre espace.
+          </div>
+          <div class="mp-tip">
+            <div class="mp-tip-dot"></div>
+            Votre email est utilisé pour les notifications importantes.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Nav -->
+    <nav class="mp-nav-card">
+      <a href="{% url 'registration:profil' %}" class="mp-nav-item">
+        <div class="mp-nav-icon"><i class="bi bi-person-fill"></i></div>
+        Mon profil
+      </a>
+      <a href="{% url 'registration:modifier_profil' %}" class="mp-nav-item active">
+        <div class="mp-nav-icon"><i class="bi bi-pencil-fill"></i></div>
+        Modifier le profil
+      </a>
+      <a href="#" class="mp-nav-item">
+        <div class="mp-nav-icon"><i class="bi bi-shield-lock-fill"></i></div>
+        Sécurité
+      </a>
+      <a href="{% url 'registration:confirmer_deconnexion' %}" class="mp-nav-item danger">
+        <div class="mp-nav-icon"><i class="bi bi-box-arrow-left"></i></div>
+        Déconnexion
+      </a>
+    </nav>
+
+  </aside>
+
+  <!-- ══════════════════════════════════════
+       MAIN FORM
+  ═══════════════════════════════════════ -->
+  <main class="mp-main">
+
+    {% if messages %}
+    {% for message in messages %}
+    <div class="mp-success">
+      <i class="bi bi-check-circle-fill"></i>
+      {{ message }}
+    </div>
+    {% endfor %}
+    {% endif %}
+
+    <form method="post" novalidate>
+      {% csrf_token %}
+
+      <!-- ── Identité ── -->
+      <div class="mp-card" style="margin-bottom:20px;">
+        <div class="mp-card-head">
+          <div class="mp-card-head-icon" style="background:rgba(26,86,164,.08);color:var(--p-sky)">
+            <i class="bi bi-person-lines-fill"></i>
+          </div>
+          <div>
+            <div class="mp-card-head-title">Identité</div>
+            <div class="mp-card-head-sub">Vos informations personnelles</div>
+          </div>
+        </div>
+        <div class="mp-card-body">
+          <div class="mp-field-grid">
+            {% for field in form %}
+              {% if field.name == "first_name" or field.name == "last_name" %}
+              <div class="mp-field">
+                <label for="{{ field.id_for_label }}" class="mp-label">
+                  {{ field.label }}
+                </label>
+                {{ field }}
+                {% if field.errors %}
+                <div class="text-danger small mt-1">{{ field.errors.0 }}</div>
+                {% endif %}
+              </div>
+              {% endif %}
+            {% endfor %}
+
+            {% for field in form %}
+              {% if field.name == "email" %}
+              <div class="mp-field mp-field-full">
+                <label for="{{ field.id_for_label }}" class="mp-label">
+                  {{ field.label }}
+                </label>
+                {{ field }}
+                {% if field.errors %}
+                <div class="text-danger small mt-1">{{ field.errors.0 }}</div>
+                {% endif %}
+              </div>
+              {% endif %}
+            {% endfor %}
+
+            {% for field in form %}
+              {% if field.name != "first_name" and field.name != "last_name" and field.name != "email" %}
+              <div class="mp-field {% if field.field.widget.attrs.rows %}mp-field-full{% endif %}">
+                <label for="{{ field.id_for_label }}" class="mp-label">
+                  {{ field.label }}
+                </label>
+                {{ field }}
+                {% if field.errors %}
+                <div class="text-danger small mt-1">{{ field.errors.0 }}</div>
+                {% endif %}
+              </div>
+              {% endif %}
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Action bar ── -->
+      <div class="mp-action-bar">
+        <div class="mp-action-hint">
+          <i class="bi bi-info-circle-fill"></i>
+          Les champs marqués sont appliqués immédiatement
+        </div>
+        <div class="mp-action-btns">
+          <a href="{% url 'registration:profil' %}" class="mp-btn mp-btn-cancel">
+            <i class="bi bi-x"></i> Annuler
+          </a>
+          <button type="submit" class="mp-btn mp-btn-save">
+            <i class="bi bi-check-circle-fill"></i> Enregistrer
+          </button>
+        </div>
+      </div>
+
+    </form>
+  </main>
+</div>
+{% endblock %}

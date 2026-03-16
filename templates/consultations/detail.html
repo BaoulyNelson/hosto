@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+{% block titre %}Consultation{% endblock %}
+{% block page_title %}Détail Consultation{% endblock %}
+{% block contenu %}
+<div class="row g-3">
+  <div class="col-lg-5">
+    <div class="card">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <span><i class="bi bi-clipboard2-pulse me-2 text-success"></i>Consultation</span>
+        <a href="{% url 'consultations:modifier_consultation' consultation.pk %}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+      </div>
+      <div class="card-body">
+        <dl class="row small mb-0">
+          <dt class="col-5 text-muted">Date</dt>
+          <dd class="col-7">{{ consultation.date_consultation|date:"d/m/Y" }}</dd>
+          <dt class="col-5 text-muted">Patient</dt>
+          <dd class="col-7"><a href="{% url 'patients:detail_patient' consultation.patient.pk %}" class="text-decoration-none fw-600">{{ consultation.patient.nom_complet }}</a></dd>
+          <dt class="col-5 text-muted">Médecin</dt>
+          <dd class="col-7"><a href="{% url 'medecins:detail_medecin' consultation.medecin.pk %}" class="text-decoration-none">{{ consultation.medecin.nom_complet }}</a></dd>
+          <dt class="col-5 text-muted">Spécialité</dt>
+          <dd class="col-7"><span class="badge-specialite">{{ consultation.medecin.get_specialite_display }}</span></dd>
+          <dt class="col-5 text-muted">Dossier</dt>
+          <dd class="col-7"><a href="{% url 'dossiers:detail_dossier' consultation.dossier.pk %}" class="badge bg-warning text-dark text-decoration-none">{{ consultation.dossier.code }}</a></dd>
+        </dl>
+        <hr>
+        <div class="row text-center g-2">
+          <div class="col-4">
+            <div class="p-2 bg-light rounded">
+              <div class="fw-700 fs-5">{{ consultation.poids }}</div>
+              <div class="small text-muted">kg</div>
+            </div>
+          </div>
+          <div class="col-4">
+            <div class="p-2 bg-light rounded">
+              <div class="fw-700 fs-5">{{ consultation.hauteur }}</div>
+              <div class="small text-muted">cm</div>
+            </div>
+          </div>
+          <div class="col-4">
+            <div class="p-2 {% if imc < 18.5 %}bg-warning{% elif imc < 25 %}bg-success{% elif imc < 30 %}bg-warning{% else %}bg-danger{% endif %} bg-opacity-15 rounded">
+              <div class="fw-700 fs-5">{{ imc }}</div>
+              <div class="small text-muted">IMC</div>
+            </div>
+          </div>
+        </div>
+        {% if interpretation %}
+        <div class="alert alert-info small py-1 mt-2 mb-0 text-center">{{ interpretation }}</div>
+        {% endif %}
+        <hr>
+        <h6 class="small text-muted text-uppercase fw-600">Diagnostic</h6>
+        <p class="small">{{ consultation.diagnostic }}</p>
+        <div class="d-grid">
+          <a href="{% url 'prescriptions:creer_prescription' %}?consultation_id={{ consultation.pk }}" class="btn btn-outline-warning btn-sm">
+            <i class="bi bi-capsule me-1"></i>Ajouter une prescription
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-7">
+    <div class="card">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <span><i class="bi bi-capsule me-2 text-warning"></i>Prescriptions ({{ prescriptions.count }})</span>
+        <a href="{% url 'prescriptions:creer_prescription' %}?consultation_id={{ consultation.pk }}" class="btn btn-sm btn-outline-warning">
+          <i class="bi bi-plus"></i>
+        </a>
+      </div>
+      <div class="card-body p-0">
+        {% for p in prescriptions %}
+        <div class="p-3 border-bottom">
+          <div class="d-flex justify-content-between align-items-start">
+            <div>
+              <div class="small text-muted mb-1"><i class="bi bi-calendar me-1"></i>{{ p.date_prescription|date:"d/m/Y" }}</div>
+              <pre class="mb-0 small" style="white-space:pre-wrap;font-family:inherit;">{{ p.prescription }}</pre>
+            </div>
+            <div class="btn-group btn-group-sm ms-2">
+              <a href="{% url 'prescriptions:modifier_prescription' p.pk %}" class="btn btn-outline-secondary py-0 px-1"><i class="bi bi-pencil"></i></a>
+              <a href="{% url 'prescriptions:supprimer_prescription' p.pk %}" class="btn btn-outline-danger py-0 px-1"><i class="bi bi-trash"></i></a>
+            </div>
+          </div>
+        </div>
+        {% empty %}
+        <div class="text-center text-muted py-4 small"><i class="bi bi-capsule fs-3 d-block mb-2"></i>Aucune prescription.</div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
