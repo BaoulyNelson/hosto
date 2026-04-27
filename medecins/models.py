@@ -2,7 +2,7 @@
 # Modèle Médecin - Baouly's Hospital
 # ============================================================
 from django.db import models
-
+from django.contrib.auth.models import User
 
 class Medecin(models.Model):
     """Modèle représentant un médecin de l'hôpital."""
@@ -28,6 +28,12 @@ class Medecin(models.Model):
         ('urgences',        'Médecine d\'Urgence'),
         ('autre',           'Autre'),
     ]
+    user = models.OneToOneField(
+        User, on_delete=models.SET_NULL,
+        null=True, blank=True,
+        related_name='medecin',
+        verbose_name='Compte utilisateur',
+    )
 
     nom        = models.CharField(max_length=100, verbose_name="Nom")
     prenom     = models.CharField(max_length=100, verbose_name="Prénom")

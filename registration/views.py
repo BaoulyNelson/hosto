@@ -6,7 +6,23 @@ from django.views.generic            import TemplateView, UpdateView, CreateView
 
 from .forms import FormulaireInscription, FormulaireModifierProfil
 
+from django.contrib.auth.mixins import LoginRequiredMixin
+from django.views.generic import RedirectView
 
+
+class RedirectionApresConnexion(LoginRequiredMixin, RedirectView):
+    def get_redirect_url(self, *args, **kwargs):
+        user = self.request.user
+
+        if user.is_staff or user.is_superuser:
+            return reverse_lazy('tableau_de_bord')
+        if hasattr(user, 'medecin'):
+            return reverse_lazy('medecins:espace_medecin')
+        if hasattr(user, 'patient'):
+            return reverse_lazy('patients:espace_patient')
+
+        return reverse_lazy('core:accueil')  # fallback
+    
 class ConfirmerDeconnexion(LoginRequiredMixin, TemplateView):
     template_name = 'registration/confirmer_deconnexion.html'
 
@@ -14,7 +30,7 @@ class ConfirmerDeconnexion(LoginRequiredMixin, TemplateView):
 class Inscription(CreateView):
     form_class    = FormulaireInscription
     template_name = 'registration/inscription.html'
-    success_url   = reverse_lazy('tableau_de_bord')
+    success_url   = reverse_lazy('core:accueil')
 
     def form_valid(self, form):
         response = super().form_valid(form)

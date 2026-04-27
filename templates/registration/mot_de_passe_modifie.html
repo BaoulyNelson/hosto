@@ -1,0 +1,20 @@
+{% extends 'core/base_public.html' %}
+{% load static %}
+{% block titre %}Mot de passe modifié{% endblock %}
+{% block styles_page %}
+<link href="{% static 'css/auth.css' %}" rel="stylesheet">
+{% endblock %}
+{% block contenu_core %}
+<div class="auth-wrapper">
+<div class="auth-card text-center">
+  <div class="auth-logo" style="background:linear-gradient(135deg,#1b5e20,#2e7d32)">
+    <i class="bi bi-check-circle"></i>
+  </div>
+  <h4 class="auth-titre">Mot de passe modifié !</h4>
+  <p class="auth-sous mb-4">Votre mot de passe a été mis à jour avec succès.</p>
+  <a href="{% url 'registration:redirection_apres_connexion' %}" class="btn btn-auth btn-auth-blue">
+    <i class="bi bi-arrow-right me-2"></i>Mon espace
+  </a>
+</div>
+</div>
+{% endblock %}

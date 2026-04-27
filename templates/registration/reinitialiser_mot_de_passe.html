@@ -1,0 +1,36 @@
+{% extends 'core/base_public.html' %}
+{% load static %}
+{% block titre %}Mot de passe oublié{% endblock %}
+{% block styles_page %}
+<link href="{% static 'css/auth.css' %}" rel="stylesheet">
+{% endblock %}
+{% block contenu_core %}
+<div class="auth-wrapper">
+<div class="auth-card">
+  <div class="auth-logo"><i class="bi bi-key"></i></div>
+  <div class="text-center mb-4">
+    <h4 class="auth-titre">Mot de passe oublié ?</h4>
+    <p class="auth-sous">Entrez votre adresse email — nous vous enverrons un lien de réinitialisation.</p>
+  </div>
+  <form method="post">
+    {% csrf_token %}
+    <div class="mb-4">
+      <label class="form-label small">Adresse email</label>
+      <div class="input-group">
+        <span class="input-group-text"><i class="bi bi-envelope text-muted"></i></span>
+        <input type="email" name="email" class="form-control"
+               placeholder="votre@email.com" required>
+      </div>
+    </div>
+    <button type="submit" class="btn btn-auth btn-auth-blue">
+      <i class="bi bi-send me-2"></i>Envoyer le lien
+    </button>
+  </form>
+  <p class="text-center text-muted mt-3 mb-0" style="font-size:.82rem;">
+    <a href="{% url 'registration:connexion' %}">
+      <i class="bi bi-arrow-left me-1"></i>Retour à la connexion
+    </a>
+  </p>
+</div>
+</div>
+{% endblock %}

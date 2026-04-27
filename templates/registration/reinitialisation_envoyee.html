@@ -1,0 +1,20 @@
+{% extends 'core/base_public.html' %}
+{% load static %}
+{% block titre %}Email envoyé{% endblock %}
+{% block styles_page %}
+<link href="{% static 'css/auth.css' %}" rel="stylesheet">
+{% endblock %}
+{% block contenu_core %}
+<div class="auth-wrapper">
+<div class="auth-card text-center">
+  <div class="auth-logo"><i class="bi bi-envelope-check"></i></div>
+  <h4 class="auth-titre">Email envoyé !</h4>
+  <p class="auth-sous mb-4">
+    Si un compte existe avec cette adresse, vous recevrez un lien de réinitialisation dans quelques minutes.
+  </p>
+  <a href="{% url 'registration:connexion' %}" class="btn btn-auth btn-auth-blue">
+    <i class="bi bi-arrow-left me-2"></i>Retour à la connexion
+  </a>
+</div>
+</div>
+{% endblock %}

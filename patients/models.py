@@ -2,6 +2,7 @@
 # Modèle Patient - Baouly's Hospital
 # ============================================================
 from django.db import models
+from django.contrib.auth.models import User
 
 
 class Patient(models.Model):
@@ -11,6 +12,13 @@ class Patient(models.Model):
         ('M', 'Masculin'),
         ('F', 'Féminin'),
     ]
+    user = models.OneToOneField(
+        User, on_delete=models.SET_NULL,
+        null=True, blank=True,
+        related_name='patient',
+        verbose_name='Compte utilisateur',
+    )
+    
 
     nom        = models.CharField(max_length=100, verbose_name="Nom")
     prenom     = models.CharField(max_length=100, verbose_name="Prénom")

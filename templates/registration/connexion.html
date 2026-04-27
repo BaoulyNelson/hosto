@@ -5,7 +5,7 @@
 <link href="{% static 'css/auth.css' %}" rel="stylesheet">
 {% endblock %}
 
-
+{% block body_class %}auth-page{% endblock %}
 {% block contenu_core %}
 <div class="auth-wrapper">
 <div class="auth-card">
@@ -16,6 +16,7 @@
     <p class="auth-sous">Système de Gestion Hospitalière</p>
   </div>
 
+{% block messages %}
   {% if messages %}
     {% for message in messages %}
     <div class="alert alert-{{ message.tags }} alert-dismissible fade show mb-3 rounded-3 py-2 small" role="alert">
@@ -24,6 +25,7 @@
     </div>
     {% endfor %}
   {% endif %}
+{% endblock %}
 
   {% if form.errors %}
   <div class="alert alert-danger rounded-3 py-2 small mb-3">
@@ -54,13 +56,17 @@
     <button type="submit" class="btn btn-auth btn-auth-blue">
       <i class="bi bi-box-arrow-in-right me-2"></i>Se connecter
     </button>
+        <p class="text-center mt-3 mb-0" style="font-size:.82rem;">
+      <a href="{% url 'registration:reinitialiser_mot_de_passe' %}" class="text-muted">
+        <i class="bi bi-key me-1"></i>Mot de passe oublié ?
+      </a>
+    </p>
   </form>
 
   <p class="text-center text-muted mt-4 mb-1" style="font-size:.82rem;">
     Pas encore de compte ?
     <a href="{% url 'registration:inscription' %}" class="text-primary fw-600">Créer un compte</a>
   </p>
-  <p class="text-center auth-footer mt-2 mb-0">© 2024 Baouly's Hospital – Tous droits réservés</p>
 </div>
 </div>
 {% endblock %}

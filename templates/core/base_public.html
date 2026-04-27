@@ -34,7 +34,7 @@
   {% block styles_page %} {% endblock %}
 
 </head>
-  <body style="background: #fff; color: var(--texte)">
+    <body class="{% block body_class %}{% endblock %}">
     <!-- ===================== NAVBAR ===================== -->
     <nav class="navbar navbar-expand-lg navbar-publique">
       <div class="container">
@@ -104,9 +104,17 @@
               <a href="{% url 'tableau_de_bord' %}" class="nav-link btn-connexion-nav">
                 <i class="bi bi-speedometer2 me-1"></i>Mon Espace
               </a>
+            {% elif user.medecin %}
+              <a href="{% url 'medecins:espace_medecin' %}" class="nav-link btn-connexion-nav">
+                <i class="bi bi-person-badge me-1"></i>Mon Espace
+              </a>
+            {% elif user.patient %}
+              <a href="{% url 'patients:espace_patient' %}" class="nav-link btn-connexion-nav">
+                <i class="bi bi-person-heart me-1"></i>Mon Espace
+              </a>
             {% else %}
               <a href="{% url 'registration:profil' %}" class="nav-link btn-connexion-nav">
-                <i class="bi bi-person-circle me-1"></i>Mon Profil
+                <i class="bi bi-person-circle me-1"></i>Profil
               </a>
             {% endif %}
           {% else %}
@@ -115,10 +123,26 @@
             </a>
           {% endif %}
         </div>
+
+        
         </div>
       </div>
     </nav>
-
+  
+{% block messages %}
+  {% if messages %}
+  <div class="container mt-3">
+    {% for message in messages %}
+    <div class="alert alert-{{ message.tags }} alert-dismissible fade show rounded-3 py-2 small" role="alert">
+      <i class="bi bi-info-circle me-1"></i>{{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+{% endblock %}
+   
+ 
     <!-- ===================== CONTENU PAGE ===================== -->
     {% block contenu_core %}{% endblock %}
 
@@ -248,7 +272,7 @@
         </div>
 
   <div class="footer-bas d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 text-center text-md-start">
-          <span>© 2024 Baouly's Hospital. Tous droits réservés.</span>
+          <span>© {% now "Y" %} Baouly's Hospital. Tous droits réservés.</span>
           <span>Développé avec ❤️ pour la santé haïtienne</span>
         </div>
       </div>
@@ -282,22 +306,36 @@
     </a>
 
     {% if user.is_authenticated %}
-        {% if user.is_staff %}
-            <a href="{% url 'tableau_de_bord' %}" class="bottom-nav-item">
-              <i class="bi bi-speedometer2"></i>
-              <span>Espace</span>
-            </a>
-        {% else %}
-            <a href="{% url 'registration:profil' %}" class="bottom-nav-item">
-              <i class="bi bi-person-circle"></i>
-              <span>Profil</span>
-            </a>
-        {% endif %}
-    {% else %}
-        <a href="{% url 'registration:connexion' %}" class="bottom-nav-item">
-          <i class="bi bi-person-circle"></i>
-          <span>Connexion</span>
+      {% if user.is_staff %}
+        <a href="{% url 'tableau_de_bord' %}" class="bottom-nav-item
+          {% if request.resolver_match.url_name == 'tableau_de_bord' %}active{% endif %}">
+          <i class="bi bi-speedometer2"></i>
+          <span>Espace</span>
         </a>
+      {% elif user.medecin %}
+        <a href="{% url 'medecins:espace_medecin' %}" class="bottom-nav-item
+          {% if request.resolver_match.url_name == 'espace_medecin' %}active{% endif %}">
+          <i class="bi bi-person-badge"></i>
+          <span>Mon Espace</span>
+        </a>
+      {% elif user.patient %}
+        <a href="{% url 'patients:espace_patient' %}" class="bottom-nav-item
+          {% if request.resolver_match.url_name == 'espace_patient' %}active{% endif %}">
+          <i class="bi bi-person-heart"></i>
+          <span>Mon Espace</span>
+        </a>
+      {% else %}
+        <a href="{% url 'registration:profil' %}" class="bottom-nav-item">
+          <i class="bi bi-person-circle"></i>
+          <span>Profil</span>
+        </a>
+      {% endif %}
+    {% else %}
+      <a href="{% url 'registration:connexion' %}" class="bottom-nav-item
+        {% if request.resolver_match.url_name == 'connexion' %}active{% endif %}">
+        <i class="bi bi-person-circle"></i>
+        <span>Connexion</span>
+      </a>
     {% endif %}
 
   </div>

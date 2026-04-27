@@ -1,0 +1,441 @@
+{% extends 'core/base_public.html' %}
+{% load static %}
+{% block titre %}Mon Espace Médecin{% endblock %}
+
+{% block styles_page %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  /* ── Reset & Base ─────────────────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink:        #0d1f18;
+    --ink-light:  #4a5c52;
+    --accent:     #0d5c3a;
+    --accent-dim: #e6f0eb;
+    --rule:       #e3e8e5;
+    --surface:    #f7f9f8;
+    --white:      #ffffff;
+    --danger:     #b91c1c;
+    --mono:       'DM Mono', monospace;
+    --sans:       'DM Sans', sans-serif;
+    --serif:      'DM Serif Display', serif;
+    --radius:     10px;
+  }
+
+  body { font-family: var(--sans); background: var(--surface); color: var(--ink); }
+
+  /* ── Layout shell ─────────────────────────────────────────────── */
+  .em-shell {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    grid-template-rows: auto 1fr;
+    min-height: 100vh;
+  }
+
+  /* ── Top bar ──────────────────────────────────────────────────── */
+  .em-topbar {
+    grid-column: 1 / -1;
+    background: var(--white);
+    border-bottom: 1px solid var(--rule);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 32px;
+    height: 60px;
+  }
+  .em-topbar__brand {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    color: var(--accent);
+    letter-spacing: 0.01em;
+  }
+  .em-topbar__brand span {
+    font-family: var(--sans);
+    font-weight: 300;
+    font-size: 0.8rem;
+    color: var(--ink-light);
+    margin-left: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .em-topbar__actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .btn-ghost {
+    background: none;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    padding: 6px 14px;
+    font-family: var(--sans);
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--ink-light);
+    text-decoration: none;
+    transition: border-color 0.15s, color 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-danger-ghost {
+    border-color: #fecaca;
+    color: var(--danger);
+  }
+  .btn-danger-ghost:hover { border-color: var(--danger); background: #fff5f5; color: var(--danger); }
+
+  /* ── Sidebar ──────────────────────────────────────────────────── */
+  .em-sidebar {
+    background: var(--white);
+    border-right: 1px solid var(--rule);
+    padding: 36px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  /* Doctor identity block */
+  .doc-id {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .doc-id__avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--accent-dim);
+    border: 2px solid var(--rule);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    color: var(--accent);
+  }
+  .doc-id__name {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+  .doc-id__spec {
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+  }
+  .doc-id__divider {
+    width: 32px;
+    height: 2px;
+    background: var(--accent);
+    border-radius: 2px;
+  }
+
+  /* Sidebar stats */
+  .sidebar-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    background: var(--rule);
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--rule);
+  }
+  .ss-item {
+    background: var(--white);
+    padding: 16px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .ss-item__label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--ink-light);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .ss-item__val {
+    font-family: var(--mono);
+    font-size: 1.4rem;
+    font-weight: 500;
+    color: var(--accent);
+  }
+  .ss-item__val--sm {
+    font-size: 0.9rem;
+    color: var(--ink);
+  }
+
+  /* Sidebar profile table */
+  .sidebar-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .sm-row {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .sm-row:last-child { border-bottom: none; }
+  .sm-row__key {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+  }
+  .sm-row__val {
+    font-size: 0.87rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  /* ── Main content ─────────────────────────────────────────────── */
+  .em-main {
+    padding: 40px 40px 60px;
+    overflow-y: auto;
+  }
+
+  /* Section header */
+  .sec-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 24px;
+  }
+  .sec-header h2 {
+    font-family: var(--serif);
+    font-size: 1.6rem;
+    color: var(--ink);
+    font-weight: 400;
+  }
+  .sec-header__count {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--ink-light);
+    background: var(--accent-dim);
+    padding: 3px 10px;
+    border-radius: 100px;
+  }
+
+  /* Consultation table */
+  .consult-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--rule);
+  }
+  .consult-table thead th {
+    background: var(--surface);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+    padding: 12px 20px;
+    text-align: left;
+    border-bottom: 1px solid var(--rule);
+  }
+  .consult-table tbody tr {
+    border-bottom: 1px solid var(--rule);
+    transition: background 0.12s;
+  }
+  .consult-table tbody tr:last-child { border-bottom: none; }
+  .consult-table tbody tr:hover { background: var(--surface); }
+  .consult-table td {
+    padding: 16px 20px;
+    font-size: 0.875rem;
+    vertical-align: middle;
+  }
+  .ct-patient-name {
+    font-weight: 600;
+    color: var(--ink);
+    display: block;
+    margin-bottom: 2px;
+  }
+  .ct-diagnostic {
+    color: var(--ink-light);
+    font-size: 0.8rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .ct-date {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--ink-light);
+    white-space: nowrap;
+  }
+  .btn-detail {
+    display: inline-block;
+    padding: 5px 14px;
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--accent);
+    text-decoration: none;
+    transition: background 0.12s, border-color 0.12s;
+    white-space: nowrap;
+  }
+  .btn-detail:hover { background: var(--accent-dim); border-color: var(--accent); }
+
+  /* Empty state */
+  .empty-state {
+    background: var(--white);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    padding: 64px 40px;
+    text-align: center;
+  }
+  .empty-state__icon {
+    font-size: 2rem;
+    color: var(--rule);
+    display: block;
+    margin-bottom: 12px;
+  }
+  .empty-state p {
+    font-size: 0.875rem;
+    color: var(--ink-light);
+  }
+
+  /* ── Responsive ───────────────────────────────────────────────── */
+  @media (max-width: 900px) {
+    .em-shell { grid-template-columns: 1fr; }
+    .em-sidebar {
+      border-right: none;
+      border-bottom: 1px solid var(--rule);
+      padding: 24px 20px;
+    }
+    .doc-id { flex-direction: row; align-items: center; }
+    .doc-id__divider { display: none; }
+    .sidebar-stats { flex-direction: row; background: none; border: none; gap: 8px; }
+    .ss-item { flex-direction: column; border: 1px solid var(--rule); border-radius: var(--radius); }
+    .em-main { padding: 24px 20px 48px; }
+  }
+</style>
+{% endblock %}
+
+{% block contenu_core %}
+<div class="em-shell">
+
+  <!-- ── Top bar ─────────────────────────────────────────────────── -->
+  <header class="em-topbar">
+    <div class="em-topbar__brand">
+      Baouly's Hospital
+      <span>Espace Médecin</span>
+    </div>
+    <div class="em-topbar__actions">
+      <a href="{% url 'registration:modifier_profil' %}" class="btn-ghost">
+        <i class="bi bi-pencil"></i> Modifier le profil
+      </a>
+      <a href="{% url 'registration:confirmer_deconnexion' %}" class="btn-ghost btn-danger-ghost">
+        <i class="bi bi-box-arrow-left"></i> Déconnexion
+      </a>
+    </div>
+  </header>
+
+  <!-- ── Sidebar ─────────────────────────────────────────────────── -->
+  <aside class="em-sidebar">
+
+    <!-- Identity -->
+    <div class="doc-id">
+      <div class="doc-id__avatar">
+        <i class="bi bi-person-badge-fill"></i>
+      </div>
+      <div class="doc-id__name">{{ medecin.nom_complet }}</div>
+      <div class="doc-id__spec">{{ medecin.get_specialite_display }}</div>
+      <div class="doc-id__divider"></div>
+    </div>
+
+    <!-- Key numbers -->
+    <div class="sidebar-stats">
+      <div class="ss-item">
+        <span class="ss-item__label">Consultations</span>
+        <span class="ss-item__val">{{ nb_consultations }}</span>
+      </div>
+      <div class="ss-item">
+        <span class="ss-item__label">Patients suivis</span>
+        <span class="ss-item__val">{{ nb_patients }}</span>
+      </div>
+    </div>
+
+    <!-- Profile details -->
+    <div class="sidebar-meta">
+      <div class="sm-row">
+        <span class="sm-row__key">Téléphone</span>
+        <span class="sm-row__val">{{ medecin.telephone|default:"—" }}</span>
+      </div>
+      <div class="sm-row">
+        <span class="sm-row__key">Email</span>
+        <span class="sm-row__val">{{ medecin.email|default:"—" }}</span>
+      </div>
+      <div class="sm-row">
+        <span class="sm-row__key">Spécialité</span>
+        <span class="sm-row__val">{{ medecin.get_specialite_display }}</span>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- ── Main ────────────────────────────────────────────────────── -->
+  <main class="em-main">
+
+    <div class="sec-header">
+      <h2>Mes Consultations</h2>
+      <span class="sec-header__count">{{ nb_consultations }} au total</span>
+    </div>
+
+    {% if consultations %}
+    <table class="consult-table">
+      <thead>
+        <tr>
+          <th>Patient</th>
+          <th>Date</th>
+          <th>Diagnostic</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for c in consultations %}
+        <tr>
+          <td>
+            <span class="ct-patient-name">{{ c.patient.nom_complet }}</span>
+          </td>
+          <td>
+            <span class="ct-date">{{ c.date_consultation|date:"d/m/Y" }}</span>
+          </td>
+          <td>
+            <span class="ct-diagnostic">{{ c.diagnostic|truncatechars:70 }}</span>
+          </td>
+          <td>
+            <a href="{% url 'medecins:detail_consultation_medecin' pk=c.pk %}" class="btn-detail">
+              Voir →
+            </a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state">
+      <i class="bi bi-clipboard2 empty-state__icon"></i>
+      <p>Aucune consultation enregistrée pour le moment.</p>
+    </div>
+    {% endif %}
+
+  </main>
+
+</div>
+{% endblock %}

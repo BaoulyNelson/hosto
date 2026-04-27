@@ -1,0 +1,13 @@
+Bonjour,
+
+Vous avez demandé la réinitialisation de votre mot de passe sur Baouly's Hospital.
+
+Cliquez sur le lien ci-dessous pour choisir un nouveau mot de passe :
+
+{{ protocol }}://{{ domain }}{% url 'registration:confirmer_reinitialisation' uidb64=uid token=token %}
+
+Ce lien est valable 24 heures.
+
+Si vous n'êtes pas à l'origine de cette demande, ignorez simplement cet email.
+
+— L'équipe Baouly's Hospital

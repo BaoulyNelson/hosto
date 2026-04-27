@@ -3,17 +3,17 @@
 # Pages accessibles sans authentification
 # ============================================================
 from django.shortcuts import render
-from django.urls import reverse_lazy
-from dossiers.models import Dossier
 from medecins.models import Medecin
 from patients.models import Patient
 from consultations.models import Consultation
 from medecins.models import Medecin
 from django.contrib             import messages
-from django.contrib.auth.mixins import LoginRequiredMixin,UserPassesTestMixin
 from django.shortcuts import render,redirect
 from django.views.generic       import (TemplateView,)
 from .forms import FormulaireContact
+from core.mixins import StaffRequiredMixin
+
+
 CHOIX_SPECIALITE = Medecin.CHOIX_SPECIALITE
 
 # views.py
@@ -61,19 +61,22 @@ def accueil(request):
     return render(request, "core/accueil.html", contexte)
 
 
+
+
+    
+    
 # ──────────────────────────────────────────────
 # 6. Tableau de bord
 # ──────────────────────────────────────────────
-class TableauDeBord(LoginRequiredMixin, UserPassesTestMixin, TemplateView):
+
+class TableauDeBord(StaffRequiredMixin, TemplateView):
     template_name = 'tableau_de_bord.html'
 
-    def test_func(self):
-        return self.request.user.is_staff
-
-    def handle_no_permission(self):
-        return redirect(reverse_lazy('core:accueil'))
-
     def get_context_data(self, **kwargs):
+        from medecins.models      import Medecin
+        from consultations.models import Consultation
+        from dossiers.models      import Dossier
+
         ctx = super().get_context_data(**kwargs)
         ctx['total_patients']      = Patient.objects.count()
         ctx['total_medecins']      = Medecin.objects.count()

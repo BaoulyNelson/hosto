@@ -28,9 +28,17 @@
         <p class="pp-name">{{ request.user.get_full_name|default:request.user.username }}</p>
         <p class="pp-email">{{ request.user.email|default:"Aucun email renseigné" }}</p>
         <div class="pp-role-badge">
-          {% if request.user.is_superuser %}Administrateur
-          {% elif request.user.is_staff %}Personnel médical
-          {% else %}Utilisateur{% endif %}
+          {% if request.user.is_superuser %}
+            Administrateur
+          {% elif request.user.is_staff %}
+            Personnel médical
+          {% elif request.user.medecin %}
+            Médecin
+          {% elif request.user.patient %}
+            Patient
+          {% else %}
+            Utilisateur
+          {% endif %}
         </div>
         <div class="pp-quick-stats">
           <div class="pp-qs-item">

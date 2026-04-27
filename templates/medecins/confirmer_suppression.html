@@ -1,22 +1,40 @@
 {% extends 'base.html' %}
-{% block titre %}Supprimer Médecin{% endblock %}
-{% block page_title %}Supprimer un Médecin{% endblock %}
+{% block titre %}Supprimer Dossier{% endblock %}
+{% block page_title %}Supprimer un Dossier{% endblock %}
 {% block contenu %}
-<div class="row justify-content-center">
-  <div class="col-lg-5">
-    <div class="card border-danger">
-      <div class="card-header bg-danger text-white"><i class="bi bi-exclamation-triangle me-2"></i>Confirmer la suppression</div>
-      <div class="card-body text-center py-4">
-        <i class="bi bi-person-x text-danger" style="font-size:3rem;"></i>
-        <h5 class="mt-3">Supprimer {{ medecin.nom_complet }} ?</h5>
-        <p class="text-muted small">Action <strong>irréversible</strong>. Toutes les consultations associées seront supprimées.</p>
-        <div class="d-flex gap-2 justify-content-center mt-3">
-          <form method="post">{% csrf_token %}
-            <button type="submit" class="btn btn-danger"><i class="bi bi-trash me-1"></i>Oui, supprimer</button>
+<div class="d-flex justify-content-center align-items-center" style="min-height: 60vh;">
+  <div style="width: 100%;">
+    <div class="card border-0 shadow">
+
+      <div class="card-header bg-danger text-white text-center py-3">
+        <i class="bi bi-exclamation-triangle me-2"></i>
+        <strong>Confirmer la suppression</strong>
+      </div>
+
+      <div class="card-body text-center py-5 px-4">
+        <i class="bi bi-folder-x text-danger" style="font-size: 3.5rem;"></i>
+
+        <h5 class="mt-4 fw-bold">
+          Supprimer le dossier {{ dossier.code }} ?
+        </h5>
+        <p class="text-muted mt-2">
+          Patient : <strong>{{ dossier.patient.nom_complet }}</strong><br>
+          Action <strong>irréversible</strong>. Toutes les consultations associées seront supprimées.
+        </p>
+
+        <div class="d-flex gap-3 justify-content-center mt-4">
+          <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger px-4">
+              <i class="bi bi-trash me-1"></i>Oui, supprimer
+            </button>
           </form>
-          <a href="{% url 'medecins:liste_medecins' %}" class="btn btn-outline-secondary"><i class="bi bi-x me-1"></i>Annuler</a>
+          <a href="{% url 'dossiers:liste_dossiers' %}" class="btn btn-outline-secondary px-4">
+            <i class="bi bi-x me-1"></i>Annuler
+          </a>
         </div>
       </div>
+
     </div>
   </div>
 </div>

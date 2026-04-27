@@ -1,7 +1,9 @@
   
 :root {
-  --bleu-fonce: #4caf50;
-  --bleu-vif: #06623c;
+
+    --bleu-fonce: #0a2e6e;  /* vrai bleu foncé */
+  --bleu-vif:   #1565c0;  /* vrai bleu vif   */
+
   --bleu-clair: #1e88e5;
   --cyan: #00acc1;
   --blanc: #ffffff;
@@ -9,16 +11,27 @@
   --texte: #1e293b;
   --texte-doux: #64748b;
 }
-* {
-  font-family: "Inter", sans-serif;
+body {
+  background: #fff;
+  color: var(--texte);
 }
+
 h1,
 h2,
 h3,
 .titre-serif {
   font-family: "Playfair Display", serif;
 }
-
+.alert {
+  display: block !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  position: relative;
+}
+.alert-success { background-color: #d1e7dd !important; color: #0a3622 !important; }
+.alert-danger  { background-color: #f8d7da !important; color: #58151c !important; }
+.alert-info    { background-color: #cff4fc !important; color: #055160 !important; }
+.alert-warning { background-color: #fff3cd !important; color: #664d03 !important; }
 /* ---- NAVBAR ---- */
 .navbar-publique {
   background: rgba(10, 46, 110, 0.97);
